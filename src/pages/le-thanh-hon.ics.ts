@@ -8,14 +8,15 @@ export const GET: APIRoute = () => {
   const { groom, bride } = wedding.couple;
   const location = escape(`${wedding.venue.name}, ${wedding.venue.address.join(', ')}`);
   const stamp = utc(new Date().toISOString());
-  const events = wedding.events.map((event) => [
+  // Only what guests come to; fetching the bride is for the two families.
+  const events = wedding.events.flatMap((event) => !event.startsAt || !event.endsAt ? [] : [[
     'BEGIN:VEVENT',
     `UID:${event.id}-${wedding.date.iso}@hamaiwedding`,
     `DTSTAMP:${stamp}`,
     `DTSTART:${utc(event.startsAt)}`,
     `DTEND:${utc(event.endsAt)}`,
     `SUMMARY:${escape(`${event.title} · ${groom.givenName} & ${bride.givenName}`)}`,
-    `DESCRIPTION:${escape(event.lines.join(' — '))}`,
+    `DESCRIPTION:${escape((event.lines ?? []).join(' — '))}`,
     `LOCATION:${location}`,
     'BEGIN:VALARM',
     'TRIGGER:-P1D',
@@ -23,7 +24,7 @@ export const GET: APIRoute = () => {
     `DESCRIPTION:${escape(`Ngày mai: ${event.title}`)}`,
     'END:VALARM',
     'END:VEVENT',
-  ].join('\r\n'));
+  ].join('\r\n')]);
 
   const body = [
     'BEGIN:VCALENDAR',

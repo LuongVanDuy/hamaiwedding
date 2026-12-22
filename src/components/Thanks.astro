@@ -4,6 +4,8 @@ import Say from './Say.astro';
 import wedding from '../data/wedding.json';
 import { photo } from '../lib/photos';
 import flowers from '../assets/floral-corner.png';
+import '@fontsource/eb-garamond/latin-500.css';
+import '@fontsource/eb-garamond/vietnamese-500.css';
 
 const { groom, bride } = wedding.couple;
 ---
@@ -43,12 +45,9 @@ const { groom, bride } = wedding.couple;
 </script>
 
 <style>
-  /* Exactly one screen: the photograph takes up what the words leave, from nearly square to its full 2:3.
-     Guests arrive by scrolling down, when phone toolbars are tucked away, hence the large viewport height. */
+  /* The same proportions on every device, whatever the screen's height. */
   .farewell {
-    --words: calc(182px + 80cqw + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; min-height: min(100vh, 245cqw); min-height: min(100lvh, 245cqw);
-    overflow: hidden; color: #304e5b;
+    overflow: hidden; color: #223f4d;
     /* Blue at the very top, and one pixel up, so no pale hairline shows where the guestbook ends. */
     margin-top: -1px; background: linear-gradient(#274756 3px, #faf6ec 3px); padding-bottom: calc(5rem + env(safe-area-inset-bottom));
   }
@@ -62,20 +61,20 @@ const { groom, bride } = wedding.couple;
   .staves { position: absolute; top: 13%; left: 0; width: 100%; color: #e6cf9f; stroke: currentColor; stroke-width: .85; opacity: .85; pointer-events: none; }
   .staves ellipse { fill: currentColor; }
   .portrait { position: relative; margin: 0; padding: 1.45cqw; background: #fffcf4; rotate: 3deg; box-shadow: 0 2cqw 5cqw -2cqw #263c4980; }
-  .portrait :global(img) { display: block; width: 100%; height: clamp(52cqw, 100vh - var(--words), 87cqw); height: clamp(52cqw, 100lvh - var(--words), 87cqw); object-fit: cover; object-position: 50% 32%; }
+  .portrait :global(img) { display: block; width: 100%; height: 78cqw; object-fit: cover; object-position: 50% 32%; }
   .flowers { position: absolute; left: 8%; bottom: -2%; width: 33%; height: auto; pointer-events: none; }
-  .letter { position: relative; margin-block: auto; padding: 6cqw 10cqw 0; }
-  h2 { font: 400 clamp(40px,12.5cqw,54px)/1.22 var(--font-script); color: #335a6c; }
+  .letter { position: relative; padding: 7cqw 10cqw 0; }
+  h2 { font: 400 clamp(40px,12.5cqw,54px)/1.22 var(--font-script); color: #2a4f62; }
   h2.long { font-size: clamp(27px,8.6cqw,37px); line-height: 1.5; }
-  .message { margin: .25em 0 0; font: 400 clamp(18px,5cqw,22px)/1.5 'EB Garamond', Georgia, serif; text-wrap: pretty; }
+  .message { margin: .25em 0 0; font: 500 clamp(18px,5cqw,22px)/1.5 'EB Garamond', Georgia, serif; text-wrap: pretty; }
   .signed { width: fit-content; margin: 4.5cqw 0 0 auto; }
   .signature { font: 400 clamp(24px,7.8cqw,35px)/1.35 var(--font-script); white-space: nowrap; }
   .signature i { font: italic 400 .72em var(--font-display); color: #99794c; }
   .signed svg { display: block; margin-left: auto; width: 74%; fill: none; stroke: #ab8960; stroke-linecap: round; }
   footer { text-align: center; margin-top: 6cqw; }
-  footer > a { display: inline-block; padding: .7rem .7rem .4rem; color: #506870; font: 400 .77rem/1.4 var(--font-body); text-underline-offset: .3em; }
-  .maker { margin: 0; color: #50687099; font: 400 11px/1.4 var(--font-body); letter-spacing: .02em; }
-  .maker i { display: block; margin-top: 1.1rem; font: italic 400 14px/1.4 'EB Garamond', Georgia, serif; letter-spacing: 0; color: #506870b3; }
+  footer > a { display: inline-block; padding: .7rem .7rem .4rem; color: #3a5562; font: 500 .8rem/1.4 var(--font-body); text-underline-offset: .3em; }
+  .maker { margin: 0; color: #506870d9; font: 400 11.5px/1.4 var(--font-body); letter-spacing: .02em; }
+  .maker i { display: block; margin-top: 1.1rem; font: italic 400 15px/1.4 'EB Garamond', Georgia, serif; letter-spacing: 0; color: #4a636d; }
   .maker a { display: inline-block; padding: .4rem .25rem; color: inherit; font-weight: 500; letter-spacing: .08em; text-decoration: none; transition: color .25s; }
   .maker a:is(:hover, :focus-visible) { color: #335a6c; text-decoration: underline; text-underline-offset: .3em; }
 </style>

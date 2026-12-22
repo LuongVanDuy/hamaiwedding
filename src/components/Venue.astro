@@ -2,6 +2,7 @@
 import wedding from '../data/wedding.json';
 
 const bride = wedding.families.bride;
+const ceremony = wedding.events.find(event => event.id === 'ceremony')!;
 ---
 
 <section class="venue section" id="duong-ve" aria-labelledby="venue-title">
@@ -11,7 +12,7 @@ const bride = wedding.families.bride;
         <p class="eyebrow">Địa điểm tổ chức</p>
         <h2 class="section-title" id="venue-title">Đường về <em>nhà trai</em></h2>
         <p class="postcard__note">
-          Cả bữa cơm thân mật lúc {wedding.events[0].time} và lễ thành hôn lúc {wedding.events[1].time} đều diễn ra tại tư gia nhà trai.
+          Lễ thành hôn và tiệc cưới lúc {ceremony.time} diễn ra tại tư gia nhà trai.
         </p>
         <div class="postcard__actions">
           <a class="btn btn--son" href={wedding.venue.mapUrl} target="_blank" rel="noopener">
@@ -41,7 +42,7 @@ const bride = wedding.families.bride;
           <div><dt>Nơi đến</dt><dd>{wedding.venue.name}</dd></div>
           <div><dt>Địa chỉ</dt><dd>{wedding.venue.address[0]}</dd></div>
           <div><dt></dt><dd>{wedding.venue.address[1]}</dd></div>
-          <div><dt>Thời gian</dt><dd>{wedding.events[0].timeLabel} · {wedding.date.weekday} · {wedding.date.label.replace(/ /g, '')}</dd></div>
+          <div><dt>Thời gian</dt><dd>{ceremony.timeLabel} · {wedding.date.weekday} · {wedding.date.label.replace(/ /g, '')}</dd></div>
         </dl>
         <p class="postcard__from">
           Nhà gái: {bride.address.join(', ')}

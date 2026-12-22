@@ -4,8 +4,8 @@ import Say from './Say.astro';
 import wedding from '../data/wedding.json';
 import oliveSprig from '../assets/olive-sprig.webp';
 
-const { brideDay, families, venue } = wedding;
-const first = wedding.events[0];
+const { brideDay, groomEve, families, venue } = wedding;
+const ceremony = wedding.events.find(event => event.id === 'ceremony')!;
 // One tidy line: no 'Tỉnh', and lines only break between parts, never inside a place name.
 const inline = (parts: string[]) => parts.join(', ').replaceAll(', Tỉnh ', ', ').replaceAll(', Xã ', ', xã ')
   .split(', ').map(part => part.replaceAll(' ', '\u00a0')).join(', ');
@@ -13,15 +13,17 @@ const inline = (parts: string[]) => parts.join(', ').replaceAll(', Tỉnh ', ', 
 const days = [
   {
     id: 'nha-gai', label: families.bride.label, date: brideDay,
-    events: brideDay.events.map(event => ({
+    parts: [{ iso: brideDay.iso, label: '', events: brideDay.events.map(event => ({
       time: event.time, title: event.title, place: event.location,
-    })),
+    })) }],
     address: inline(brideDay.address),
     route: { label: 'Đến nhà gái', url: brideDay.mapUrl },
   },
   {
     id: 'nha-trai', label: families.groom.label, date: wedding.date,
-    events: wedding.events.map(event => ({ time: event.time, title: event.title, place: '' })),
+    parts: [groomEve, { iso: wedding.date.iso, label: `${wedding.date.weekday}, 10/01`, events: wedding.events }].map(part => ({
+      ...part, events: part.events.map(event => ({ time: event.time, title: event.title, place: '' })),
+    })),
     address: inline(venue.address),
     route: { label: 'Đến nhà trai', url: venue.mapUrl },
   },
@@ -37,7 +39,7 @@ const days = [
     <p data-beat><Say text="{invite}" /> <em data-guest-name>{wedding.defaultGuest}</em></p>
   </header>
 
-  {days.map(({ id, label, date, number, month, year, events, address, route }, index) => (
+  {days.map(({ id, label, date, number, month, year, parts, address, route }, index) => (
     <section class="card" id={id} aria-labelledby={id + '-title'} data-beat="card" data-lean={index ? 1.6 : -1.6}>
       <span class="sprig" aria-hidden="true"><Image src={oliveSprig} width={200} alt="" /></span>
       <h3 id={id + '-title'} data-beat>{label}</h3>
@@ -48,14 +50,19 @@ const days = [
       </time>
       <p class="lunar" data-beat>{date.lunar}</p>
 
-      <ol class="events">
-        {events.map(event => (
-          <li data-beat>
-            <time datetime={date.iso + 'T' + event.time + '+07:00'}>{event.time}</time>
-            <div><strong>{event.title}</strong>{event.place && <small>{event.place}</small>}</div>
-          </li>
-        ))}
-      </ol>
+      <div class="schedule">
+        {parts.map(part => <>
+          {part.label && <h4 data-beat>{part.label}</h4>}
+          <ol class="events">
+            {part.events.map(event => (
+              <li data-beat>
+                <time datetime={part.iso + 'T' + event.time + '+07:00'}>{event.time}</time>
+                <div><strong>{event.title}</strong>{event.place && <small>{event.place}</small>}</div>
+              </li>
+            ))}
+          </ol>
+        </>)}
+      </div>
       <p class="address" data-beat>{address}</p>
 
       <a class="route" data-beat href={route.url} target="_blank" rel="noopener" aria-label={`Chỉ đường: ${route.label} (mở Google Maps)`}>
@@ -65,8 +72,8 @@ const days = [
     </section>
   ))}
 
-  <footer class="countdown" data-countdown={first.startsAt} data-beat>
-    <p id="countdown-title" data-countdown-label>Đếm ngược đến tiệc nhà trai</p>
+  <footer class="countdown" data-countdown={ceremony.startsAt} data-beat>
+    <p id="countdown-title" data-countdown-label>Đếm ngược đến Lễ Thành Hôn</p>
     <div class="clock-face" role="timer" aria-labelledby="countdown-title">
       {Object.entries({days: 'ngày', hours: 'giờ', minutes: 'phút', seconds: 'giây'}).map(([unit, label]) => (
         <span class="unit"><b data-unit={unit}>--</b> {label}</span>
@@ -126,10 +133,14 @@ const days = [
   .date b { color: var(--son-deep); font: 500 21cqw/.95 var(--font-display); }
   .lunar { margin-top: 1.6cqw; color: var(--ink-quiet); font: italic 500 clamp(16px, 4.3cqw, 18px)/1.35 var(--font-display); }
 
-  .events { display: grid; gap: 3.6cqw; width: fit-content; margin: 5.5cqw auto 0; padding: 0; list-style: none; text-align: left; }
+  .schedule { width: fit-content; margin: 5.5cqw auto 0; }
+  h4 { display: flex; align-items: center; gap: 2.5cqw; margin: 0 0 3cqw; color: var(--ink-quiet); font: italic 600 clamp(16px, 4.5cqw, 19px)/1.3 var(--font-display); white-space: nowrap; }
+  h4::before, h4::after { content: ''; flex: 1; height: 1px; background: #cdb98f; }
+  .events + h4 { margin-top: 5cqw; }
+  .events { display: grid; gap: 3.6cqw; margin: 0; padding: 0; list-style: none; text-align: left; }
   .events li { display: grid; grid-template-columns: 15.5cqw minmax(0, 1fr); gap: 3cqw; align-items: baseline; }
   .events time { color: var(--gold-ink); font: 600 clamp(22px, 6.3cqw, 27px)/1.2 var(--font-display); }
-  .events strong { display: block; font: 600 clamp(20px, 5.6cqw, 24px)/1.25 var(--font-display); }
+  .events strong { display: block; text-wrap: balance; font: 600 clamp(20px, 5.6cqw, 24px)/1.25 var(--font-display); }
   .events small, .address { color: var(--ink-quiet); font: 600 clamp(16px, 4.35cqw, 18.5px)/1.4 var(--font-display); text-wrap: balance; }
   .events small { display: block; margin-top: .15rem; }
   .address { max-width: 66cqw; margin: 4.5cqw auto 0; }

@@ -1,2 +1,9 @@
+# Link previews on Facebook and Messenger
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+Allow: /
+
 User-agent: *
 Allow: /

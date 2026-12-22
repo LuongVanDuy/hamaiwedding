@@ -30,44 +30,39 @@
     "weekday": "Thứ Bảy",
     "lunar": "Tức ngày 02 tháng Chạp, Bính Ngọ",
     "address": ["Thôn Tam Bảo", "Xã Nam Tiền Hải", "Tỉnh Hưng Yên"],
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Th%C3%B4n%20Tam%20B%E1%BA%A3o%2C%20Nam%20Ti%E1%BB%81n%20H%E1%BA%A3i%2C%20H%C6%B0ng%20Y%C3%AAn",
+    "mapUrl": "https://maps.app.goo.gl/oDsUHAR524FnuPSY7",
     "events": [
-      {
-        "time": "09:00",
-        "title": "Thánh Lễ Hôn Phối",
-        "location": "Giáo họ Qua Viên"
-      },
-      {
-        "time": "16:00",
-        "title": "Tiệc nhà gái",
-        "location": ""
-      }
+      { "time": "09:00", "title": "Thánh Lễ Hôn Phối", "location": "Giáo họ Qua Viên" },
+      { "time": "10:00", "title": "Lễ Ăn Hỏi", "location": "" },
+      { "time": "10:30", "title": "Tiệc mừng", "location": "" },
+      { "time": "16:00", "title": "Tiệc nhà gái", "location": "" },
+      { "time": "19:00", "title": "Văn nghệ", "location": "" }
+    ]
+  },
+  "groomEve": {
+    "iso": "2027-01-09",
+    "label": "Chiều Thứ Bảy, 09/01",
+    "events": [
+      { "time": "17:00", "title": "Tiệc nhà trai" },
+      { "time": "19:00", "title": "Văn nghệ" }
     ]
   },
   "events": [
-    {
-      "id": "feast",
-      "time": "10:00",
-      "timeLabel": "10 giờ 00",
-      "startsAt": "2027-01-10T10:00:00+07:00",
-      "endsAt": "2027-01-10T11:00:00+07:00",
-      "title": "Bữa cơm thân mật",
-      "lines": ["Gia đình đón khách và mời dùng cơm"]
-    },
+    { "id": "pickup", "time": "08:00", "title": "Đón dâu" },
     {
       "id": "ceremony",
       "time": "11:00",
       "timeLabel": "11 giờ 00",
       "startsAt": "2027-01-10T11:00:00+07:00",
       "endsAt": "2027-01-10T13:00:00+07:00",
-      "title": "Lễ Thành Hôn",
-      "lines": ["Hoàng Hà và Ban Mai ra mắt hai họ"]
+      "title": "Lễ Thành Hôn & Tiệc cưới",
+      "lines": ["Hoàng Hà và Ban Mai ra mắt hai họ và mời khách dùng tiệc"]
     }
   ],
   "venue": {
     "name": "Tư gia nhà trai",
     "address": ["Dong 3 - Liên Thủy", "Xã Xuân Trường, Tỉnh Ninh Bình"],
-    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Li%C3%AAn%20Th%E1%BB%A7y%2C%20Xu%C3%A2n%20Tr%C6%B0%E1%BB%9Dng%2C%20Ninh%20B%C3%ACnh"
+    "mapUrl": "https://maps.app.goo.gl/R6GuoAnU9h26dBPBA"
   },
   "invitation": {
     "salutation": "Trân trọng kính mời",

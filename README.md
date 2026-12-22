@@ -7,7 +7,7 @@ Xây dựng bằng **Astro + TypeScript + CSS**, xuất ra website tĩnh.
 ## Điểm riêng của thiệp
 
 - **Thiệp hai cánh xanh khói** với dấu niêm phong H & M. Chạm một lần để mở thiệp và phát nhạc. Tải lại trang để xem lại hiệu ứng. Sổ lời chúc và liên kết tương ứng chỉ hiện khi đã cấu hình PUBLIC_WISHES_API_URL.
-- **Thư mời** dựng lại từ thiệp giấy, có tên khách riêng, lịch trình 10:00 / 11:00, đồng hồ đếm ngược, nút lưu Google Calendar và file `.ics`.
+- **Thư mời** dựng lại từ thiệp giấy, có tên khách riêng, lịch trình hai nhà, đồng hồ đếm ngược, nút lưu Google Calendar và file `.ics`.
 - **Album "xấp ảnh"**: 8 ảnh xếp chồng, vuốt/kéo để lật, chạm để xem lớn. Nền đổi từ màu ngà sang đỏ khi tới chương áo dài "Nhà có Hỷ".
 - **Bưu thiếp chỉ đường**, **sổ lời chúc** dạng tờ lịch nhỏ (Google Sheets), lời cảm ơn và thanh điều hướng nhanh.
 - Một cột rộng tối đa 430px trên điện thoại và máy tính.
