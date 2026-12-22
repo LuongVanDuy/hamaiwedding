@@ -8,6 +8,8 @@ interface Props {
 }
 
 const { title = site.title, hidden = site.preview } = Astro.props;
+// Served by jsDelivr from this public repository, because Facebook often fails to load it from the site itself.
+// The address is fixed to one commit: after changing share.jpg, push it and put the new commit in site.json.
 const shareImage = new URL(site.image, site.url).href;
 // No canonical link and no og:url on purpose: share buttons would send that address instead of the
 // guest's own link, and the name on the cover would be lost.
