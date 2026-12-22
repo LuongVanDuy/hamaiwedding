@@ -1,0 +1,71 @@
+---
+// The close-up where guests search the choir for Hà and Mai: drag, pinch, scroll or use the buttons.
+import Say from './Say.astro';
+import ChoirMarks from './ChoirMarks.astro';
+import story from '../data/story.json';
+const { puzzle } = story;
+---
+
+<dialog class="search" data-search aria-labelledby="search-title">
+  <header>
+    <h3 id="search-title"><Say text={puzzle.caption} /></h3>
+    <button class="round" type="button" data-search-close aria-label="Đóng">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+    </button>
+  </header>
+  <div class="view" data-view tabindex="0" autofocus role="group" aria-label="Ảnh ca đoàn, dùng phím mũi tên để di chuyển">
+    <div class="board" data-board>
+      <img src={`/images/story/${puzzle.file}.webp`} alt={puzzle.alt} width="1100" height="734" loading="lazy" decoding="async" draggable="false" />
+      <ChoirMarks id="close" label={34} />
+    </div>
+    <div class="zoom">
+      <button class="round" type="button" data-zoom="1.3" aria-label="Phóng to"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></button>
+      <button class="round" type="button" data-zoom=".77" aria-label="Thu nhỏ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg></button>
+    </div>
+  </div>
+  <footer>
+    <p aria-live="polite" data-search-says><Say text={puzzle.hint} /></p>
+    <div class="actions">
+      <button class="quiet" type="button" data-search-help><Say text={puzzle.reveal} /></button>
+      <button class="onward" type="button" data-search-done hidden>{puzzle.done}</button>
+    </div>
+  </footer>
+</dialog>
+
+<script>
+  import '../scripts/find-us';
+</script>
+
+<style>
+  .search {
+    width: min(100vw, 430px); max-width: none; height: 100dvh; max-height: none; margin: 0 auto; padding: 0; border: 0;
+    overflow: hidden; background: #1c343f; color: #f7f1e3; font: 400 19px/1.45 'EB Garamond', Georgia, serif;
+  }
+  .search[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+  .search::backdrop { background: #101f27d9; }
+  header { display: flex; align-items: center; gap: .5rem; padding: max(.6rem, env(safe-area-inset-top)) .75rem .6rem 1.25rem; }
+  h3 { flex: 1; margin: 0; font: 400 min(6.9vw, 27px)/1.25 var(--font-script); }
+  .round { display: grid; flex: none; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid #f7f1e347; border-radius: 50%; background: #1c343fe0; color: #f7f1e3; cursor: pointer; }
+  .round svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  .round:disabled { opacity: .4; cursor: default; }
+
+  .view { position: relative; overflow: hidden; background: #122730; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+  .view:active { cursor: grabbing; }
+  .view:focus-visible { outline-offset: -3px; outline-color: #e8cf97; }
+  .board { position: absolute; top: 0; left: 0; width: 1100px; height: 734px; transform-origin: 0 0; }
+  .board.gliding { transition: transform .75s cubic-bezier(.4, .05, .2, 1); }
+  .board img { display: block; width: 100%; max-width: none; height: 100%; pointer-events: none; }
+  .board :global(.tap) { position: absolute; width: 44px; height: 44px; margin: -22px; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px #14252e66; pointer-events: none; animation: tap .7s ease-out both; }
+  .zoom { position: absolute; right: .75rem; bottom: .75rem; display: grid; gap: .5rem; }
+
+  footer { padding: .8rem 1.25rem max(.9rem, env(safe-area-inset-bottom)); text-align: center; }
+  footer p { display: grid; min-height: 2.9em; place-items: center; text-wrap: balance; }
+  .actions { display: flex; gap: .75rem; align-items: center; justify-content: center; margin-top: .3rem; }
+  .actions button { min-height: 44px; padding: 0 1.2rem; border-radius: 99px; cursor: pointer; font: inherit; }
+  .actions [hidden] { display: none; }
+  .quiet { border: 1px solid #f7f1e352; background: none; color: inherit; }
+  .onward { border: 0; background: #f7f1e3; color: #1c343f; }
+
+  @keyframes tap { 0% { opacity: 1; scale: .4; } 100% { opacity: 0; scale: 1.25; } }
+  @media (prefers-reduced-motion: reduce) { .board.gliding { transition: none; } }
+</style>

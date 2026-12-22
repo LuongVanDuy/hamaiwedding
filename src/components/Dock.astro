@@ -1,0 +1,98 @@
+---
+const links = [
+  { href: '#loi-moi', label: 'Thư mời', icon: 'M4 7.5 12 13l8-5.5M4.5 6h15a.5.5 0 0 1 .5.5v11a.5.5 0 0 1-.5.5h-15a.5.5 0 0 1-.5-.5v-11a.5.5 0 0 1 .5-.5Z' },
+  { href: '#chuyen-minh', label: 'Chuyện mình', icon: 'M12 6Q8 3 3 5v13q5-2 9 1 4-3 9-1V5q-5-2-9 1v13' },
+  { href: '#album', label: 'Album', icon: 'M4 6.5h16v11H4zM4 15l4.5-4 3.5 3 3-2.5L20 15' },
+  { href: '#loi-chuc', label: 'Lời chúc', icon: 'M5 5.5h14v10H10l-4 3.5v-3.5H5z' },
+];
+---
+
+<nav class="dock" aria-label="Đi nhanh tới" data-dock>
+  {links.map((link) => (
+    <a href={link.href}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d={link.icon} /></svg>
+      <span>{link.label}</span>
+    </a>
+  ))}
+</nav>
+
+<script>
+  const dock = document.querySelector<HTMLElement>('[data-dock]');
+  const hero = document.querySelector('#top');
+  if (dock && hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      dock.classList.toggle('is-shown', !entry.isIntersecting);
+    }, { threshold: 0.15 }).observe(hero);
+  } else dock?.classList.add('is-shown');
+
+  // Mark the part of the invitation that is in the middle of the screen.
+  if (dock && 'IntersectionObserver' in window) {
+    const here = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        const link = dock.querySelector(`a[href="#${target.id}"]`)!;
+        if (isIntersecting) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }, { rootMargin: '-50% 0px' });
+    for (const link of dock.querySelectorAll('a')) {
+      const section = document.querySelector(link.hash);
+      if (section) here.observe(section);
+    }
+  }
+</script>
+
+<style>
+  .dock {
+    position: fixed;
+    left: 50%;
+    bottom: max(.9rem, env(safe-area-inset-bottom));
+    z-index: 50;
+    display: flex;
+    gap: .2rem;
+    padding: .35rem;
+    border: 1px solid rgb(255 255 255 / 10%);
+    border-radius: 999px;
+    background: rgb(36 22 17 / 88%);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 16px 36px -14px rgb(30 12 6 / 60%);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 140%);
+    transition: transform .6s var(--ease), opacity .4s;
+  }
+
+  .dock.is-shown {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, 0);
+  }
+
+  .dock a {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .6rem .95rem;
+    border-radius: 999px;
+    color: #375568;
+    font-size: .76rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .25s;
+  }
+
+  .dock a:hover { background: rgb(255 255 255 / 10%); }
+  .dock svg { width: 1.1rem; height: 1.1rem; flex: none; color: #375568; }
+
+  @container (max-width: 520px) {
+    .dock { width: calc(100% - 1.5rem); justify-content: space-between; }
+    .dock a { flex-direction: column; gap: .2rem; padding: .25rem .4rem; font-size: .7rem; flex: 1; }
+  }
+  /* Room for all four labels beside the music button on the narrowest phones. */
+  @container (max-width: 345px) {
+    .dock { gap: 0; padding-inline: .2rem; }
+    .dock a { flex: 1 1 auto; padding-inline: .1rem; font-size: .61rem; letter-spacing: 0; }
+  }
+</style>
+

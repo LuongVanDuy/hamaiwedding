@@ -1,0 +1,53 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+
+interface Props {
+  title?: string;
+  hidden?: boolean;
+}
+
+const { title = site.title, hidden = site.preview } = Astro.props;
+const shareImage = new URL(site.image, site.url).href;
+// No canonical link and no og:url on purpose: share buttons would send that address instead of the
+// guest's own link, and the name on the cover would be lost.
+---
+
+<!doctype html>
+<html lang="vi" prefix="og: https://ogp.me/ns#">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{title}</title>
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content={site.themeColor} />
+    <meta name="robots" content={hidden ? 'noindex, follow, max-image-preview:large' : 'index, follow, max-image-preview:large'} />
+    <meta name="format-detection" content="telephone=no, date=no, address=no, email=no" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    {[32, 48, 96].map(size => <link rel="icon" type="image/png" sizes={`${size}x${size}`} href={`/favicon-${size}x${size}.png?v=2`} />)}
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Hà & Mai" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:secure_url" content={shareImage} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content={String(site.imageWidth)} />
+    <meta property="og:image:height" content={String(site.imageHeight)} />
+    <meta property="og:image:alt" content={site.imageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={site.description} />
+    <meta name="twitter:image" content={shareImage} />
+    <meta name="twitter:image:alt" content={site.imageAlt} />
+    <link rel="image_src" href={shareImage} />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,164 @@
+---
+import wedding from '../data/wedding.json';
+
+const bride = wedding.families.bride;
+---
+
+<section class="venue section" id="duong-ve" aria-labelledby="venue-title">
+  <div class="wrap">
+    <div class="postcard" data-reveal>
+      <div class="postcard__left">
+        <p class="eyebrow">Địa điểm tổ chức</p>
+        <h2 class="section-title" id="venue-title">Đường về <em>nhà trai</em></h2>
+        <p class="postcard__note">
+          Cả bữa cơm thân mật lúc {wedding.events[0].time} và lễ thành hôn lúc {wedding.events[1].time} đều diễn ra tại tư gia nhà trai.
+        </p>
+        <div class="postcard__actions">
+          <a class="btn btn--son" href={wedding.venue.mapUrl} target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+            Mở Google Maps
+          </a>
+        </div>
+      </div>
+
+      <div class="postcard__right">
+        <div class="postcard__stamp" aria-hidden="true">
+          <span>囍</span>
+          <small>2027</small>
+        </div>
+        <div class="postcard__mark" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs><path id="pm-circle" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs>
+            <circle cx="60" cy="60" r="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1"/>
+            <text font-size="10" letter-spacing="3" fill="currentColor"><textPath href="#pm-circle">LIÊN THỦY · XUÂN TRƯỜNG · NINH BÌNH ·</textPath></text>
+            <text x="60" y="57" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">10.01</text>
+            <text x="60" y="72" text-anchor="middle" font-size="11" fill="currentColor">2027</text>
+          </svg>
+        </div>
+
+        <dl class="postcard__lines">
+          <div><dt>Nơi đến</dt><dd>{wedding.venue.name}</dd></div>
+          <div><dt>Địa chỉ</dt><dd>{wedding.venue.address[0]}</dd></div>
+          <div><dt></dt><dd>{wedding.venue.address[1]}</dd></div>
+          <div><dt>Thời gian</dt><dd>{wedding.events[0].timeLabel} · {wedding.date.weekday} · {wedding.date.label.replace(/ /g, '')}</dd></div>
+        </dl>
+        <p class="postcard__from">
+          Nhà gái: {bride.address.join(', ')}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .postcard {
+    display: grid;
+    overflow: hidden;
+    border-radius: 4px;
+    background: #fffcf6;
+    box-shadow: var(--shadow);
+  }
+
+  .postcard::before {
+    content: '';
+    display: block;
+    grid-column: 1 / -1;
+    height: 8px;
+    background: repeating-linear-gradient(-45deg, var(--son) 0 14px, #fffcf6 14px 22px, var(--gold-soft) 22px 36px, #fffcf6 36px 44px);
+  }
+
+  @container (min-width: 860px) {
+    .postcard { grid-template-columns: 1fr 1fr; }
+  }
+
+  .postcard__left,
+  .postcard__right {
+    position: relative;
+    padding: clamp(2rem, 5cqw, 3.5rem);
+  }
+
+  @container (min-width: 860px) {
+    .postcard__right { border-left: 1px solid var(--line); }
+  }
+
+  @container (max-width: 859px) {
+    .postcard__right { border-top: 1px dashed var(--line); }
+  }
+
+  .postcard__note {
+    max-width: 26rem;
+    margin-top: 1.2rem;
+    color: var(--ink-soft);
+  }
+
+  .postcard__actions { margin-top: 2rem; }
+
+  .postcard__stamp {
+    position: absolute;
+    top: clamp(1.4rem, 4cqw, 2.4rem);
+    right: clamp(1.4rem, 4cqw, 2.4rem);
+    display: grid;
+    place-items: center;
+    width: 4.6rem;
+    height: 5.6rem;
+    padding: .4rem;
+    background: var(--son);
+    color: #f7dc9c;
+    font: 700 2rem / 1 'Noto Serif SC', 'SimSun', serif;
+    border: 4px dotted #fffcf6;
+    outline: 1px solid rgb(247 220 156 / 60%);
+    outline-offset: -9px;
+    box-shadow: 0 6px 14px -6px rgb(60 20 10 / 50%);
+    transform: rotate(3deg);
+  }
+
+  .postcard__stamp small {
+    font: 500 .68rem / 1 var(--font-number);
+    letter-spacing: .2em;
+  }
+
+  .postcard__mark {
+    position: absolute;
+    top: clamp(.6rem, 3cqw, 1.6rem);
+    right: clamp(4.5rem, 10cqw, 6rem);
+    width: 7rem;
+    color: rgb(44 74 107 / 70%);
+    font-family: var(--font-number);
+    transform: rotate(-12deg);
+    pointer-events: none;
+  }
+
+  .postcard__lines {
+    display: grid;
+    gap: 0;
+    margin: clamp(6.5rem, 14cqw, 8rem) 0 0;
+  }
+
+  .postcard__lines div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 1rem;
+    padding: .7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .postcard__lines dt {
+    color: var(--ink-mute);
+    font-size: .7rem;
+    letter-spacing: .2em;
+    line-height: 2.2;
+    text-transform: uppercase;
+  }
+
+  .postcard__lines dd {
+    margin: 0;
+    font: 400 1.15rem / 1.5 var(--font-display);
+  }
+
+  .postcard__from {
+    margin-top: 1.4rem;
+    color: var(--ink-mute);
+    font-size: .85rem;
+  }
+</style>

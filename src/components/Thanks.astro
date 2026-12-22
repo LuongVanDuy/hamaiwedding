@@ -1,0 +1,81 @@
+---
+import { Image, Picture } from 'astro:assets';
+import Say from './Say.astro';
+import wedding from '../data/wedding.json';
+import { photo } from '../lib/photos';
+import flowers from '../assets/floral-corner.png';
+
+const { groom, bride } = wedding.couple;
+---
+
+<section class="farewell" aria-labelledby="thanks-title">
+  <div class="collage">
+    <svg class="staves" viewBox="0 0 430 210" fill="none" aria-hidden="true" data-draw="sweep">
+      {[0,1,2,3,4].map(i => <path d="M-16 45 C38 18 69 67 92 113 S148 219 233 145 S352 86 451 100" pathLength="1" transform={`translate(0 ${i*4})`}/>)}
+      {[[19,44],[46,57],[84,114]].map(([x,y]) => <g transform={`translate(${x} ${y})`}><g data-note={`${x} ${y}`}>
+        <ellipse rx="3.2" ry="2" transform="rotate(-24)" /><path d="M2.8 -1v-15"/>
+      </g></g>)}
+    </svg>
+    <figure class="portrait" data-beat="photo" data-lean="-4">
+      <Picture src={photo('DSC05439')} formats={['avif','webp']} widths={[360,600,780]}
+        sizes="(min-width:430px) 262px, 61vw" loading="lazy"
+        alt="Mai cầm tấm thiệp, Hà nghiêng sang hôn má Mai" />
+    </figure>
+    <Image class="flowers" src={flowers} alt="" width={260} loading="lazy" />
+  </div>
+  <div class="letter">
+    <h2 id="thanks-title" data-thanks data-beat><Say text="Cảm ơn {name}" /></h2>
+    <p class="message" data-beat><Say text="{Thanks}" /></p>
+    <div class="signed" data-beat>
+      <p class="signature">{groom.givenName} <i>&amp;</i> {bride.givenName}</p>
+      <svg viewBox="0 0 166 17" aria-hidden="true" data-draw="sweep"><path pathLength="1" d="M2 12C33 6 94 1 120 4s-10 12-20 10S125 4 164 7"/></svg>
+    </div>
+  </div>
+  <footer data-beat><a href="#top">Về đầu thiệp ↑</a>
+    <p class="maker" lang="en"><i>Congratulations, Hà &amp; Mai. May your song never end.</i>Made with love by <a href="https://web.facebook.com/duyluong2410" target="_blank" rel="noopener noreferrer">DUYLV</a></p>
+  </footer>
+</section>
+
+<script>
+  import { say } from '../scripts/guest';
+  // Keep a longer name on one line.
+  document.querySelector('[data-thanks]')?.classList.toggle('long', say('{name}').length > 10);
+</script>
+
+<style>
+  /* Exactly one screen: the photograph takes up what the words leave, from nearly square to its full 2:3.
+     Guests arrive by scrolling down, when phone toolbars are tucked away, hence the large viewport height. */
+  .farewell {
+    --words: calc(182px + 80cqw + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; min-height: min(100vh, 245cqw); min-height: min(100lvh, 245cqw);
+    overflow: hidden; color: #304e5b;
+    /* Blue at the very top, and one pixel up, so no pale hairline shows where the guestbook ends. */
+    margin-top: -1px; background: linear-gradient(#274756 3px, #faf6ec 3px); padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+  }
+  .collage { position: relative; isolation: isolate; padding: 7cqw 11cqw 0 28cqw; }
+  .collage::before {
+    content: ''; position: absolute; z-index: -1; inset: 0 0 12%;
+    /* Picks up the blue of the guestbook above, so the two meet without a line. */
+    background: url('/images/paper-grain.svg'), linear-gradient(#274756, #27475600 22cqw), linear-gradient(135deg,#284a59,#547379);
+    clip-path: polygon(0 0,100% 0,100% 72%,0 100%);
+  }
+  .staves { position: absolute; top: 13%; left: 0; width: 100%; color: #e6cf9f; stroke: currentColor; stroke-width: .85; opacity: .85; pointer-events: none; }
+  .staves ellipse { fill: currentColor; }
+  .portrait { position: relative; margin: 0; padding: 1.45cqw; background: #fffcf4; rotate: 3deg; box-shadow: 0 2cqw 5cqw -2cqw #263c4980; }
+  .portrait :global(img) { display: block; width: 100%; height: clamp(52cqw, 100vh - var(--words), 87cqw); height: clamp(52cqw, 100lvh - var(--words), 87cqw); object-fit: cover; object-position: 50% 32%; }
+  .flowers { position: absolute; left: 8%; bottom: -2%; width: 33%; height: auto; pointer-events: none; }
+  .letter { position: relative; margin-block: auto; padding: 6cqw 10cqw 0; }
+  h2 { font: 400 clamp(40px,12.5cqw,54px)/1.22 var(--font-script); color: #335a6c; }
+  h2.long { font-size: clamp(27px,8.6cqw,37px); line-height: 1.5; }
+  .message { margin: .25em 0 0; font: 400 clamp(18px,5cqw,22px)/1.5 'EB Garamond', Georgia, serif; text-wrap: pretty; }
+  .signed { width: fit-content; margin: 4.5cqw 0 0 auto; }
+  .signature { font: 400 clamp(24px,7.8cqw,35px)/1.35 var(--font-script); white-space: nowrap; }
+  .signature i { font: italic 400 .72em var(--font-display); color: #99794c; }
+  .signed svg { display: block; margin-left: auto; width: 74%; fill: none; stroke: #ab8960; stroke-linecap: round; }
+  footer { text-align: center; margin-top: 6cqw; }
+  footer > a { display: inline-block; padding: .7rem .7rem .4rem; color: #506870; font: 400 .77rem/1.4 var(--font-body); text-underline-offset: .3em; }
+  .maker { margin: 0; color: #50687099; font: 400 11px/1.4 var(--font-body); letter-spacing: .02em; }
+  .maker i { display: block; margin-top: 1.1rem; font: italic 400 14px/1.4 'EB Garamond', Georgia, serif; letter-spacing: 0; color: #506870b3; }
+  .maker a { display: inline-block; padding: .4rem .25rem; color: inherit; font-weight: 500; letter-spacing: .08em; text-decoration: none; transition: color .25s; }
+  .maker a:is(:hover, :focus-visible) { color: #335a6c; text-decoration: underline; text-underline-offset: .3em; }
+</style>

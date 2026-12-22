@@ -1,0 +1,312 @@
+---
+import { Image, Picture } from 'astro:assets';
+import wedding from '../data/wedding.json';
+import { photo } from '../lib/photos';
+import oliveSprig from '../assets/olive-sprig.webp';
+import silkBow from '../assets/blue-silk-bow.webp';
+import floralCorner from '../assets/floral-corner.png';
+import '@fontsource/noto-music/music-400.css';
+import MonogramSeal from './MonogramSeal.astro';
+
+const { groom, bride } = wedding.couple;
+const { brideDay, date: groomDay } = wedding;
+const [year, month, lastDay] = groomDay.iso.split('-');
+const firstDay = brideDay.iso.split('-')[2];
+---
+
+<header id="top" class="wedding-hero">
+  <div class="paper-details" aria-hidden="true">
+    <span class="symbol treble">𝄞</span>
+    <span class="symbol quaver">♪</span>
+    <span class="symbol bass">𝄢</span>
+    <span class="symbol beamed">♫</span>
+    <span class="symbol crotchet">♩</span>
+  </div>
+  <p class="eyebrow">Thiệp cưới</p>
+  <h1>
+    <span class="groom">{groom.givenName}</span>
+    <span class="ampersand">&amp;</span>
+    <span class="bride">{bride.givenName}</span>
+  </h1>
+
+  <figure class="photo-print">
+    <Picture
+      src={photo('DSC05703')}
+      widths={[430, 640, 860, 1200]}
+      formats={['webp']}
+      sizes="(max-width: 430px) 79vw, 340px"
+      loading="eager"
+      fetchpriority="high"
+      alt="Hoàng Hà trong vest đen đứng bên Ban Mai trong váy cưới ren trắng"
+    />
+    <figcaption>Ngày ấy chung lời hát, hôm nay chung một nhà</figcaption>
+    <span class="olive-ornament" aria-hidden="true">
+      <Image src={oliveSprig} width={240} alt="" />
+      <span class="silk-bow"><Image src={silkBow} width={180} alt="" /></span>
+    </span>
+    <div class="flowers" aria-hidden="true">
+      <Image src={floralCorner} width={340} format="webp" quality={92} alt="" />
+    </div>
+    <div class="seal" aria-hidden="true"><MonogramSeal /></div>
+  </figure>
+
+  <p class="wedding-date">
+    <small>{brideDay.weekday} <i aria-hidden="true">·</i> {groomDay.weekday}</small>
+    <span>{firstDay} – {lastDay} . {month} . {year}</span>
+  </p>
+</header>
+
+<script>
+  const hero = document.querySelector('.wedding-hero');
+  if (hero && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      hero.toggleAttribute('data-offscreen', !entry.isIntersecting);
+    }).observe(hero);
+  }
+</script>
+
+<style>
+  .wedding-hero {
+    --hero-ink: #294a60;
+    position: relative;
+    isolation: isolate;
+    /* Fill one screen: the photo takes whatever height the text leaves over. */
+    --photo-full: 120.3cqw;
+    --text-height: 94cqw;
+    --photo-height: clamp(62cqw, 100svh - var(--text-height), var(--photo-full));
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: min(100svh, 245cqw);
+    padding: clamp(5cqw, 3.6svh, 7.5cqw) 0 max(4.5cqw, env(safe-area-inset-bottom));
+    background: linear-gradient(#faf7ee, #f8f6ef 76%, #f4f4ee);
+    color: var(--hero-ink);
+    text-align: center;
+  }
+
+  .paper-details {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+  }
+
+  .symbol {
+    position: absolute;
+    font: 400 5cqw/1 'Noto Music', serif;
+    color: #748d96;
+    opacity: .58;
+    transform-origin: center;
+  }
+
+  .treble { top: 7%; left: 4.6%; font-size: 6.7cqw; rotate: -14deg; }
+  .quaver { top: 10%; right: 5.5%; rotate: 15deg; }
+  .bass { top: 44%; right: 1.45%; color: #aa8961; rotate: 10deg; }
+  .beamed { top: 35%; left: 1.5%; font-size: 4cqw; rotate: -12deg; }
+  .crotchet { top: 69%; right: 2.3%; font-size: 4cqw; rotate: 13deg; }
+
+  .wedding-hero .eyebrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3cqw;
+    color: #496478;
+    font: 600 clamp(11px, 3.15cqw, 14px)/1.4 var(--font-display);
+    letter-spacing: .3em;
+    text-indent: .3em;
+    text-transform: uppercase;
+  }
+
+  .wedding-hero .eyebrow::before,
+  .wedding-hero .eyebrow::after {
+    content: '';
+    width: 9cqw;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #bfa77b);
+  }
+
+  .wedding-hero .eyebrow::after { rotate: 180deg; }
+
+  h1 {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    margin: clamp(2.5cqw, 1.9svh, 4.5cqw) 0 clamp(6.5cqw, 3.4svh, 7.5cqw);
+    font: 400 12.8cqw/1.12 var(--font-script);
+  }
+
+  .groom,
+  .bride {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .groom {
+    padding-right: 16cqw;
+  }
+
+  .bride {
+    padding-left: 16cqw;
+  }
+
+  .ampersand {
+    position: absolute;
+    z-index: -1;
+    inset: 4cqw 0 auto;
+    color: #dfd2b8;
+    font: italic 500 21cqw/1 var(--font-display);
+  }
+
+  .photo-print {
+    position: relative;
+    isolation: isolate;
+    width: 83%;
+    margin: 0 auto;
+    --frame-inset: 1.4cqw;
+    padding: var(--frame-inset) var(--frame-inset) 0;
+    border: 1px solid #d8cbb6;
+    background: #fffaf1;
+    box-shadow: 0 4px 14px #4435240d;
+  }
+
+  .photo-print :global(picture) {
+    display: block;
+    overflow: hidden;
+  }
+
+  .photo-print :global(img) {
+    width: 100%;
+    height: auto;
+  }
+
+  /* On short screens trim the empty backdrop above the couple first, then the hem. */
+  .photo-print :global(picture img) {
+    height: var(--photo-height);
+    object-fit: cover;
+    object-position: 50% max(-7cqw, var(--photo-height) - var(--photo-full));
+  }
+
+  figcaption {
+    text-wrap: balance;
+    padding: 2.6cqw 8cqw 2.3cqw;
+    color: #496478;
+    font: 400 5.3cqw/1.25 var(--font-script);
+  }
+
+  .wedding-date {
+    margin-top: clamp(3cqw, 2.2svh, 5cqw);
+    color: var(--hero-ink);
+    font: 500 7cqw/1.2 var(--font-display);
+    font-variant-numeric: lining-nums;
+    letter-spacing: .06em;
+  }
+
+  .wedding-date small {
+    display: block;
+    color: #496478;
+    font: 600 clamp(11px, 3cqw, 13px)/1.5 var(--font-display);
+    letter-spacing: .2em;
+    text-indent: .2em;
+    text-transform: uppercase;
+  }
+
+  .wedding-date i { color: #9a794b; font-style: normal; }
+  .wedding-date span { display: block; }
+
+  .olive-ornament {
+    position: absolute;
+    right: -5.3cqw;
+    top: -13.25cqw;
+    width: 17cqw;
+    pointer-events: none;
+  }
+
+  .silk-bow {
+    position: absolute;
+    left: -10%;
+    top: 59%;
+    width: 69%;
+    transform-origin: 50% 24%;
+  }
+
+  .flowers {
+    position: absolute;
+    width: 31cqw;
+    left: -4.4cqw;
+    bottom: -2.2cqw;
+    transform-origin: 12% 98%;
+    pointer-events: none;
+  }
+
+  .flowers :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.invitation-open) .flowers { animation: stem-sway 6.2s ease-in-out infinite alternate; }
+    :global(html.invitation-open) .symbol { animation: note-drift 4.8s ease-in-out infinite alternate; }
+    :global(html.invitation-open) :is(.quaver, .beamed) { animation-delay: -2.4s; }
+    :global(html.invitation-open) :is(.bass, .crotchet) { animation-delay: -1.7s; animation-duration: 5.8s; }
+    :global(html.invitation-open) [data-offscreen] :is(.flowers, .symbol) { animation-play-state: paused; }
+
+    :global(html.invitation-open) .silk-bow {
+      animation: bow-settle 2.2s ease-in-out 1.15s;
+    }
+
+    :global(html.invitation-open) .groom,
+    :global(html.invitation-open) .bride {
+      animation: names-enter 1.2s var(--ease) .59s backwards;
+    }
+    .groom { --name-offset: -2.6cqw; }
+    :global(html.invitation-open) .bride {
+      --name-offset: 2.6cqw;
+      animation-delay: .79s;
+    }
+    :global(html.invitation-open) .photo-print {
+      animation: print-appear 1.2s ease-in-out .81s backwards;
+    }
+    :global(html.invitation-open) :is(.eyebrow, .ampersand) {
+      animation: paper-settle 1.2s var(--ease) .45s backwards;
+    }
+    :global(html.invitation-open) .ampersand { animation-delay: .71s; }
+    :global(html.invitation-open) .wedding-date { animation: paper-settle 1.2s var(--ease) 1s backwards; }
+  }
+
+  @keyframes stem-sway {
+    from { rotate: -.7deg; }
+    to { rotate: 1.1deg; }
+  }
+  @keyframes note-drift {
+    from { transform: translate(-2px, 3px) rotate(-7deg); }
+    to { transform: translate(2px, -6px) rotate(8deg); }
+  }
+  @keyframes names-enter {
+    from { transform: translate(var(--name-offset), 12px); opacity: .65; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes print-appear {
+    from { opacity: .82; }
+    to { opacity: 1; }
+  }
+  @keyframes paper-settle {
+    from { translate: 0 6px; }
+    to { translate: 0 0; }
+  }
+  @keyframes bow-settle {
+    0%, 100% { transform: rotate(0); }
+    52% { transform: rotate(6deg); }
+    78% { transform: rotate(-2deg); }
+  }
+
+  .seal {
+    position: absolute;
+    width: 15cqw;
+    right: -4.9cqw;
+    bottom: 3cqw;
+    rotate: 9deg;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,119 @@
+---
+import wedding from '../data/wedding.json';
+import Say from './Say.astro';
+import MonogramSeal from './MonogramSeal.astro';
+import damask from '../assets/cover-damask.webp';
+import { STRINGS, onString, stringPath, type Side } from '../lib/strings';
+
+const sides: Side[] = ['left', 'right'];
+// One eighth note on each side of the seal, for the two singers of the story.
+const notes = { left: onString('left', 0, .34), right: onString('right', 1, .37) };
+---
+<div class="cover" data-cover>
+  {sides.map(side => (
+    <div class:list={['wing',side]} aria-hidden="true">
+      <span class="damask" style={`background-image:url(${damask.src})`}></span>
+      <svg class="strings" viewBox="0 0 200 200">
+        <defs>
+          <linearGradient id={side+'-foil'} gradientUnits="userSpaceOnUse" x1={side==='left'?0:200} y1="0" x2={side==='left'?200:0} y2="0">
+            <stop stop-color="#b98f52"/><stop offset=".2" stop-color="#f3ddab"/>
+            <stop offset=".38" stop-color="#c39a5c"/><stop offset=".55" stop-color="#f9ebc6"/><stop offset="1" stop-color="#bd9355"/>
+          </linearGradient>
+          {STRINGS.map(i => <path id={`${side}-string-${i}`} d={stringPath(side,i)} pathLength="1" data-string={i} data-side={side}/>)}
+        </defs>
+        {STRINGS.map(i => <use href={`#${side}-string-${i}`} y="1.5" class="dent"/>)}
+        {STRINGS.map(i => <use href={`#${side}-string-${i}`} stroke={`url(#${side}-foil)`} class="foil"/>)}
+        {STRINGS.map(i => <use href={`#${side}-string-${i}`} class="glint" style={`--late:${(i+2)*110}ms`}/>)}
+        <g transform={`translate(${notes[side].map(n => n.toFixed(1)).join(' ')}) scale(4.4)`}>
+          {['dent','foil'].map(kind => (
+            <g class={`note ${kind}`} transform={kind==='dent'?'translate(.12 .3)':undefined}>
+              <ellipse rx="1.75" ry="1.2" transform="rotate(-20)"/><path d="M1.6-.4V-8"/>
+              <path class="flag" d="M1.6-8.1C1.75-6 4.5-5.4 4.35-2.7 4.3-1.9 4-1.3 3.7-.9 4-3.2 2.9-4.3 1.6-4.8Z"/>
+            </g>
+          ))}
+        </g>
+      </svg>
+      {side === 'left' && <span class="crest"><MonogramSeal /></span>}
+    </div>
+  ))}
+  <button data-open aria-label="Mở thiệp cưới" aria-describedby="recipient">
+    <span id="recipient" class="card"><i class="face"></i><Say text="{invite}" /><strong data-guest-name>{wedding.defaultGuest}</strong></span>
+    <span class="hint">Chạm để mở thiệp</span>
+  </button>
+</div>
+<audio loop preload="auto" src="/audio/em-dong-y-i-do.mp3" data-music></audio>
+<button class="music" hidden aria-label="Bật nhạc" aria-pressed="false" data-toggle>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 17V6l11-3v11M9 10l11-3"/><ellipse cx="6" cy="17" rx="3" ry="2.4"/><ellipse cx="17" cy="14" rx="3" ry="2.4"/><path class="mute" d="M3 3l18 18"/></svg>
+</button>
+<script>import '../scripts/cover';</script>
+<style>
+  .cover{display:none}
+  :global(html.js) .cover{display:block;position:fixed;inset:0;margin:auto;width:min(100%,430px);overflow:hidden;z-index:100;perspective:1400px;container-type:inline-size}
+  .wing {
+    position:absolute; inset:0 50% 0 0; transform-origin:left;
+    background:radial-gradient(ellipse at 42% 20%,#7299b933,transparent 73%),linear-gradient(95deg,#0c2846,#24496d 82%,#142f4c);
+    transition:transform 2400ms cubic-bezier(.42,0,.2,1) 40ms;
+    backface-visibility:hidden;
+  }
+  .wing:before {content:'';position:absolute;inset:0;background:url('/images/blue-paper.svg');opacity:.32;mix-blend-mode:overlay}
+  .left {z-index:1;box-shadow:inset -1px 0 #081725,2px 0 4px #08132099}
+  .right {
+    z-index:0; inset:0 0 0 50%; transform-origin:right;
+    background:radial-gradient(ellipse at 85% 25%,#a3c7db25,transparent 80%),linear-gradient(95deg,#224465,#345b80 70%,#1b3a59);
+    box-shadow:inset 1px 0 #0a1c2d,inset 3px 0 1px #ffffff26;
+  }
+  button{padding:0;border:0;cursor:pointer}
+  [data-open]{position:absolute;z-index:2;inset:0;width:100%;height:100%;background:none;color:#fff8e8;font:500 12px var(--font-display);text-transform:uppercase;letter-spacing:.21em}
+  .hint{position:absolute;left:50%;translate:-50% -50%;width:90%;transition:opacity 220ms ease}
+  .damask{position:absolute;inset:0;background-size:52cqw auto;background-position:100% 43%;opacity:.3}
+  .right .damask{background-position:0 43%}
+  /* A fine double rule around the cover; each wing carries its own half. */
+  .wing:after{content:'';position:absolute;inset:2.4cqw 0 2.4cqw 2.4cqw;border:3px double #dcc08a8c;border-right:0}
+  .right:after{inset:2.4cqw 2.4cqw 2.4cqw 0;border:3px double #dcc08a8c;border-left:0}
+  .strings{position:absolute;z-index:1;top:43%;left:0;width:100%;aspect-ratio:1;translate:0 -50%;overflow:visible;fill:none}
+  .foil{stroke-width:1.15}
+  .dent{stroke:#071c33;stroke-width:1.3;opacity:.5}
+  .glint{stroke:#fffaf0;stroke-width:1.7;stroke-linecap:round;stroke-dasharray:.13 2;stroke-dashoffset:.14;animation:glint 6s linear calc(1.5s + var(--late)) infinite}
+  @keyframes glint{0%{stroke-dashoffset:.14}24%,to{stroke-dashoffset:-1}}
+  .note{stroke:none;fill:#f0d9a6}
+  .note path{fill:none;stroke:#f0d9a6;stroke-width:.32}
+  .note .flag{fill:#f0d9a6;stroke-width:.1}
+  .note.dent{fill:#071c33}
+  .note.dent path{stroke:#071c33}.note.dent .flag{fill:#071c33}
+  .crest{position:absolute;z-index:2;top:43%;left:100%;translate:-50% -50%;width:min(46cqw,30svh)}
+  /* The guest's name sits on its own ivory card, tucked across the fold. */
+  .card{position:absolute;isolation:isolate;left:50%;top:72.5%;translate:-50% -50%;width:max-content;min-width:58cqw;max-width:86cqw;padding:min(5cqw,2.4svh) 6cqw min(4.4cqw,2svh);color:#7a5d33;font-size:min(2.75cqw,1.5svh);filter:drop-shadow(0 1px 1px #04142859) drop-shadow(0 7px 10px #04142866);transition:opacity 320ms ease 160ms,transform 480ms var(--ease)}
+  .card:before,.card:after,.face{content:'';position:absolute;z-index:-1;inset:var(--in,0px);--r:3cqw;--c:#fbf6ea;
+    background:radial-gradient(circle at 0 0,#0000 var(--r),var(--c) calc(var(--r) + .6px)) 0 0/60% 60% no-repeat,radial-gradient(circle at 100% 0,#0000 var(--r),var(--c) calc(var(--r) + .6px)) 100% 0/60% 60% no-repeat,radial-gradient(circle at 0 100%,#0000 var(--r),var(--c) calc(var(--r) + .6px)) 0 100%/60% 60% no-repeat,radial-gradient(circle at 100% 100%,#0000 var(--r),var(--c) calc(var(--r) + .6px)) 100% 100%/60% 60% no-repeat}
+  .card:before{z-index:-3}
+  .card:after{--in:1.4cqw;--c:#c9a565;z-index:-2}
+  .face{--in:calc(1.4cqw + 1px)}
+  strong{display:block;font:400 min(8cqw,4svh)/1.25 var(--font-script);margin-top:.6svh;color:#274a63;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+  strong.long{font:600 min(4.6cqw,2.2svh)/1.25 var(--font-display)}
+  .hint{top:89%;font:600 min(3cqw,1.85svh) var(--font-display);letter-spacing:.18em}
+  .hint:before,.hint:after{content:'';display:inline-block;width:.55em;height:.55em;border:solid #e7cda4;border-width:0 1px 1px 0;margin:0 1.35em .08em;rotate:-45deg;animation:invite 1.8s ease-in-out infinite alternate}
+  .hint:before{rotate:135deg}
+  @keyframes invite{to{transform:translate(.35em,.35em);opacity:.45}}
+  .opening{pointer-events:none}
+  .opening .left{transform:rotateY(-108deg)}
+  .opening .right{transform:rotateY(108deg)}
+  .plucked .glint{animation:none;opacity:0}
+  .plucked .crest{animation:ring 620ms var(--ease)}
+  @keyframes ring{35%{transform:scale(1.035)}}
+  .plucked .card{opacity:0;transform:translateY(-3cqw) scale(1.03)}
+  .plucked .hint{opacity:0}
+  /* Light crosses the foil once when the invitation arrives. */
+  .cover:after{content:'';position:absolute;z-index:3;inset:-10% -60%;pointer-events:none;background:linear-gradient(105deg,#fff0 44%,#fff5dc2e 50%,#fff0 56%);transform:translateX(-60%);animation:sheen 2.6s ease-in-out .5s both}
+  @keyframes sheen{to{transform:translateX(60%)}}
+  @media (prefers-reduced-motion:reduce){.glint,.cover:after{display:none}}
+  .music{position:fixed;right:max(12px,50% - 202px);bottom:max(14px,env(safe-area-inset-bottom));z-index:60;background:#385566;color:#fff8ea;width:44px;height:44px;border-radius:50%;box-shadow:0 2px 10px #263f542f}
+  .music svg{width:22px;vertical-align:middle}
+  [aria-pressed=true] .mute{display:none}
+  [aria-pressed=true] svg{animation:turn 8s linear infinite}
+  @keyframes turn{to{rotate:360deg}}
+</style>
+
+
+
+
+

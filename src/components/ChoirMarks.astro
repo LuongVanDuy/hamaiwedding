@@ -1,0 +1,42 @@
+---
+// Rings, names and dusk laid over the choir photograph. Shown by classes on the surrounding figure.
+import story from '../data/story.json';
+import wedding from '../data/wedding.json';
+
+interface Props { id: string; label: number }
+const { id, label } = Astro.props;
+const { groom, bride } = story.puzzle;
+const called = (name: string) => name.split(' ').at(-1);
+const seats = [
+  { who: 'groom', name: called(wedding.couple.groom.givenName), ...groom },
+  { who: 'bride', name: called(wedding.couple.bride.givenName), ...bride },
+];
+---
+
+<svg class="marks" viewBox="0 0 1100 734" fill="none" aria-hidden="true">
+  <defs>
+    <radialGradient id={`${id}-spot`}><stop offset=".55" stop-color="#000" /><stop offset="1" stop-color="#000" stop-opacity="0" /></radialGradient>
+    <mask id={`${id}-spots`}><rect width="1100" height="734" fill="#fff" />{seats.map(({ x, y }) => <circle cx={x} cy={y + 8} r="62" fill={`url(#${id}-spot)`} />)}</mask>
+  </defs>
+  <rect class="dusk" width="1100" height="734" fill="#14252e" mask={`url(#${id}-spots)`} />
+  <path class="thread" pathLength="1" d={`M${groom.x + 31} ${groom.y - 8}C${groom.x + 95} ${groom.y - 74} ${bride.x - 90} ${bride.y - 96} ${bride.x - 29} ${bride.y - 15}`} />
+  {seats.map(({ who, name, x, y }) => (
+    <g class={`seat ${who}`}>
+      <circle cx={x} cy={y} r="32" pathLength="1" transform={`rotate(-90 ${x} ${y})`} />
+      <text x={x} y={y - 38 - label * .16} font-size={label}>{name}</text>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .marks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .dusk { opacity: 0; transition: opacity 1.2s; }
+  :global(.together) .dusk { opacity: .66; }
+  .thread { stroke: #f0a3b0; stroke-width: 2.6; stroke-linecap: round; opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  :global(.together) .thread { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.3s ease-in-out .9s, opacity .1s .9s; }
+  .seat circle { stroke: #fff6dd; stroke-width: 3; stroke-linecap: round; opacity: 0; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .seat text { fill: #fffaf0; stroke: #14252ecc; stroke-width: 4; paint-order: stroke; stroke-linejoin: round; font-family: var(--font-script); text-anchor: middle; opacity: 0; transition: opacity .5s .3s; }
+  :global(.has-groom) .groom circle, :global(.has-bride) .bride circle { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .8s ease-out; }
+  :global(.has-groom) .groom text, :global(.has-bride) .bride text { opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .marks * { transition: none !important; } }
+</style>

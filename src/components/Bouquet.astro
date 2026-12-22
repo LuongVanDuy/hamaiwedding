@@ -1,0 +1,25 @@
+---
+const { id } = Astro.props;
+---
+<svg viewBox="0 0 200 310" aria-hidden="true" fill="none" stroke-linecap="round">
+  <defs>
+    <linearGradient id={id+'petal'} x2=".3" y2="1">
+      <stop stop-color="#fffef6"/><stop offset=".62" stop-color="#f4eee4"/><stop offset="1" stop-color="#c6b6a5"/>
+    </linearGradient>
+    <g id={id+'leaf'} stroke="#738d86" stroke-width=".6">
+      <path fill="#a6b7a5" d="M0 0Q-18-25 6-55Q19-21 0 0Z"/>
+      <path d="M0 0Q5-22 6-49M2-12l-7-15M3-19l7-14M4-30l-5-9"/>
+    </g>
+    <g id={id+'bloom'}>
+      {Array.from({length:10},(_,i)=><g transform={`rotate(${i*36}) scale(${i%2?.86:1})`}>
+        <path d="M0 0C-5-6-24-28-13-35Q-9-41-3-38Q2-43 7-38C26-40 12-9 0 0Z" fill={`url(#${id}petal)`} stroke="#b9ac94" stroke-width=".6"/>
+        <path d="M0 0Q-2-16-9-32M1-2L1-33M3-6Q10-25 8-30" stroke="#cfc0ad" stroke-width=".45"/>
+      </g>)}
+      <circle r="7" fill="#947447"/>
+      {Array.from({length:21},(_,i)=><circle transform={`rotate(${i*137})`} cy={-Math.sqrt(i)*2} r="1.4" fill={i%2?'#e2be76':'#c69f56'}/>)}
+    </g>
+  </defs>
+  <path stroke="#819787" stroke-width="1.4" d="M-6 309Q88 235 55 56M43 252Q79 172 163 145M62 191Q32 146 20 106M62 135Q80 65 135 39M26 272Q80 218 130 231"/>
+  {[[56,80,-17],[65,145,34],[59,180,-22],[41,248,5],[42,243,-34],[23,275,-23],[91,191,0],[118,164,49],[134,155,78],[84,234,53],[100,231,101],[75,97,9],[97,73,54],[27,132,-22],[61,208,64],[44,260,91],[28,279,112]].map(([x,y,r],i)=><use href={'#'+id+'leaf'} transform={`translate(${x} ${y}) rotate(${r}) scale(${i%2?.8:1})`} opacity={i%3?.88:.6}/>)}
+  {[[135,39,.32],[56,65,.46],[161,142,.38],[28,145,.59],[123,230,.65],[70,190,1.08],[34,243,.58]].map(([x,y,s])=><use href={'#'+id+'bloom'} transform={`translate(${x} ${y}) scale(${s}) rotate(${x})`}/>)}
+</svg>

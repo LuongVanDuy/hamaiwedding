@@ -1,0 +1,119 @@
+---
+import { Picture } from 'astro:assets';
+import wedding from '../data/wedding.json';
+import { photo } from '../lib/photos';
+import { staff } from '../lib/staff';
+import '@fontsource/noto-music/music-400.css';
+
+const people = [
+  {
+    id: 'groom', person: wedding.couple.groom, family: wedding.families.groom,
+    image: 'DSC05805', alt: 'Hoàng Hà trong vest đen, tay cầm bó hoa',
+  },
+  {
+    id: 'bride', person: wedding.couple.bride, family: wedding.families.bride,
+    image: 'DSC04763', alt: 'Ban Mai mặc váy satin trắng, tay cầm hoa tulip',
+  },
+];
+
+// The staff weaves behind both portraits. Units are 1% of the column width.
+const knots = [[112, 4], [92, 17], [64, 21], [36, 42], [19, 70], [19, 85], [36, 95], [58, 108], [66, 130], [50, 152], [26, 160], [-8, 153]];
+const { at, beside, lines } = staff(knots);
+const notes = [[.95, 1], [1.5, -.5], [1.95, .5], [5.82, -1], [6.2, .5], [9.6, 1], [10.15, -.5]].map(([t, line]) => beside(t, line));
+
+// The treble clef sits on the staff between the two portraits and leans with it.
+const [clefX, clefY] = at(5.3);
+const [aheadX, aheadY] = at(5.6);
+const clefTilt = Math.atan2(aheadY - clefY, aheadX - clefX) * 180 / Math.PI;
+---
+
+<section class="couple" id="hai-ban" aria-labelledby="couple-title">
+  <h2 id="couple-title" class="visually-hidden">Chú rể và Cô dâu</h2>
+
+  <svg class="melody" viewBox="0 0 100 168" fill="none" aria-hidden="true" data-draw="fall">
+    {lines.map(d => <path class="line" d={d} pathLength="1" />)}
+    <g transform={`translate(${clefX.toFixed(2)} ${clefY.toFixed(2)}) rotate(${(clefTilt * .6).toFixed(1)})`}>
+      <text class="clef" data-note={`${clefX.toFixed(2)} ${clefY.toFixed(2)}`} text-anchor="middle" y="2.6">𝄞</text>
+    </g>
+    {notes.map(([x, y], i) => (
+      <g transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}>
+        <g class="note" data-note={`${x.toFixed(2)} ${y.toFixed(2)}`}>
+          <ellipse rx="1.05" ry=".72" transform="rotate(-22)" />
+          <path d={i % 3 === 1 ? 'M.95-.25V-5.4q.3 1.5 1.7 2.2' : 'M.95-.25V-5.2'} />
+        </g>
+      </g>
+    ))}
+  </svg>
+
+  {people.map(({ id, person, family, image, alt }) => (
+    <article class:list={['person', id]}>
+      <div class="portrait" data-beat="photo" data-lean={id === 'groom' ? -4 : 4}>
+        <div class="photo">
+          <Picture
+            src={photo(image)} alt={alt} data-image
+            formats={['avif', 'webp']} widths={[320, 640, 900]}
+            sizes="(max-width: 430px) 68vw, 292px"
+          />
+        </div>
+      </div>
+      <div class="words">
+        <p class="role" data-beat>{person.role}</p>
+        <h3 data-beat>{person.givenName}</h3>
+        <p class="parents" data-beat>Ông {family.father}<br />Bà {family.mother}</p>
+      </div>
+    </article>
+  ))}
+</section>
+
+<style>
+  .couple {
+    position: relative;
+    isolation: isolate;
+    height: 168cqw;
+    color: var(--son-ink);
+    background: linear-gradient(#f4f4ee, #fbf7ef 60%, #f7f4eb);
+    text-align: center;
+    font-family: var(--font-display);
+  }
+
+  .melody { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+  .line { stroke: #c3ab7d; stroke-width: .24; opacity: .85; }
+  .note { fill: #6d878f; stroke: #6d878f; stroke-width: .3; }
+  .note path { fill: none; }
+  .clef { fill: #a8834a; font: 400 10px/1 'Noto Music', serif; }
+
+  .portrait {
+    position: absolute;
+    width: 52cqw;
+    aspect-ratio: 4 / 5;
+    padding: 1.7cqw;
+    border: 1px solid #cdb98f;
+    border-radius: 50%;
+    background: #fffdf7;
+    box-shadow: 0 1.6cqw 4.5cqw -1.6cqw #34413f59;
+  }
+  /* A second, slightly turned ring, like a line drawn by hand around a locket. */
+  .portrait::after {
+    content: '';
+    position: absolute;
+    inset: -1.7cqw;
+    border: 1px solid #b99f6d8c;
+    border-radius: 50%;
+    rotate: 7deg;
+    pointer-events: none;
+  }
+  .photo { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 50%; }
+  .photo :global(img) { position: absolute; width: 139%; max-width: none; height: auto; left: var(--x); top: -2%; }
+
+  .groom .portrait { left: 5cqw; top: 9cqw; --x: -18%; }
+  .bride .portrait { right: 5cqw; top: 90cqw; --x: -25%; }
+
+  .words { position: absolute; }
+  .groom .words { left: 50cqw; top: 55cqw; width: 47cqw; }
+  .bride .words { left: 1.5cqw; top: 108cqw; width: 40cqw; }
+
+  .role { color: #8c6d3f; font: 600 clamp(11px, 3cqw, 13px)/1.4 var(--font-display); letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; }
+  h3 { color: var(--son-deep); font: 400 9.3cqw/1.3 var(--font-script); white-space: nowrap; }
+  .parents { margin-top: .8cqw; font: 500 4.15cqw/1.42 var(--font-display); white-space: nowrap; }
+
+</style>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Envelope from '../components/Envelope.astro';
+import Hero from '../components/Hero.astro';
+import Invitation from '../components/Invitation.astro';
+import Couple from '../components/Couple.astro';
+import Story from '../components/Story.astro';
+import Album from '../components/Album.astro';
+import Wishes from '../components/Wishes.astro';
+import Thanks from '../components/Thanks.astro';
+import Seam from '../components/Seam.astro';
+import Dock from '../components/Dock.astro';
+---
+
+<BaseLayout>
+  <script is:inline>
+    // The invitation always opens on its first page, even after a reload or from an old link ending in #loi-moi.
+    history.scrollRestoration = 'manual';
+    if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+  </script>
+  <Envelope />
+  <main tabindex="-1">
+    <Hero />
+    <Couple />
+    <Seam knots={[[-8, -3], [10, 1], [30, 4], [55, 3], [80, -2], [108, -6]]} notes={[[1.7, .5], [3.5, -1]]} />
+    <Invitation />
+    <Seam knots={[[108, -5], [86, -2], [62, 3], [40, 5], [18, 1], [-8, -4]]} notes={[[1.4, 1], [3.6, -.5]]} />
+    <Story />
+    <Seam knots={[[-8, -3], [14, 2], [38, 4], [62, 1], [84, -3], [108, -2]]} notes={[[1.5, -.5], [3.6, .5]]} />
+    <Album />
+    <Seam knots={[[108, -7], [84, -8], [60, -3], [36, 3], [14, 3], [-8, -3]]} notes={[[1.3, .5], [3.4, -1]]} />
+    <Wishes />
+    <Thanks />
+  </main>
+  <Dock />
+</BaseLayout>
+
+<script>
+  import '../scripts/flow';
+  import '../scripts/wheel';
+  import '../scripts/jump';
+</script>
+
+<style>
+  main, main :global(section[tabindex]) { outline: none; }
+</style>
+
+ 

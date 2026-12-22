@@ -1,0 +1,38 @@
+---
+const {side} = Astro.props;
+---
+<svg class={side} viewBox="0 0 400 640" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <g stroke="#e6cc99" stroke-width=".8" opacity=".8">
+    <path d="M24 635V225Q24 87 200 16Q376 87 376 225V635"/>
+    <path d="M31 635V225Q31 95 200 25Q369 95 369 225V635"/>
+    {Array.from({length:2},(_,i)=><g transform={i?'translate(400 0) scale(-1 1)':''}>
+      <path d="M31 279Q31 202 103 165Q115 244 200 250M31 261Q41 203 97 176Q110 247 200 256"/>
+      <path d="M31 225Q40 186 103 159Q101 116 139 71Q40 129 31 225" fill="#aec5d2" fill-opacity=".08"/>
+      <path d="M31 261V184M31 584Q31 618 92 624H111M31 593Q31 630 92 630H119"/>
+      <path d="M28 305l-5 22 5 22 5-22Z" fill="#e8d3aa"/>
+      <path d="M12 225V109Q12 61 73 36L127 14M12 679V394" opacity=".5"/>
+      <path d="M12 116Q19 71 58 58Q19 92 12 148Z"/>
+    </g>)}
+  </g>
+  <g transform="translate(200 151)" stroke="#efdaaf" stroke-width=".85">
+    <circle r="93"/><circle r="88"/><circle r="84" stroke-dasharray="1 4"/>
+    {Array.from({length:12},(_,i)=><g transform={`rotate(${i*30})`}>
+      <path d="M0-23 Q-27-54 0-81 Q27-54 0-23Z" fill={i%2?'#9dc2df':'#fbdfa5'} fill-opacity={i%2?'.18':'.08'}/>
+      <path d="M0-36Q-16-54 0-74Q16-54 0-36ZM0-44V-68" stroke-width=".6"/>
+      <path d="M0-48L-3-56L0-63L3-56Z" fill="#f4dfb5"/>
+      <circle cx="18.6" cy="-69" r="2.2"/>
+    </g>)}
+    <circle r="23"/><circle r="19"/>
+    <path d="M0-13V14M-8-5H8" stroke-width="2.4"/>
+  </g>
+  <g stroke="#efd9aa" opacity=".78">
+    {Array.from({length:5},(_,i)=><path transform={`translate(0 ${i*5})`} d="M-10 510C120 422 284 587 410 494" stroke-width=".75"/>)}
+    {[[55,495],[95,501],[136,504],[252,539],[286,531],[340,526]].map(([x,y],i)=><g transform={`translate(${x} ${y}) rotate(${i<4?10:-9})`}>
+      <ellipse rx="4.4" ry="3" transform="rotate(-22)" fill="#efd9aa"/><path d="M4 0V-24"/>
+    </g>)}
+  </g>
+</svg>
+<style>
+  svg{position:absolute;width:200%;height:min(155cqw,75svh);top:3%;left:0}
+  .right{left:-100%}
+</style>

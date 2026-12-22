@@ -1,0 +1,31 @@
+---
+// The staff that begins beside the couple's portraits runs on across the edge of each section, leaving the
+// page on one side and coming back from the other. y = 0 is the edge itself.
+import { staff } from '../lib/staff';
+interface Props { knots: number[][]; notes: number[][] }
+const { knots, notes } = Astro.props;
+const { beside, lines } = staff(knots);
+---
+<div class="seam" aria-hidden="true">
+  <svg viewBox="0 -12 100 24" fill="none" data-draw="sweep">
+    {lines.map(d => <path class="line" d={d} pathLength="1" />)}
+    {notes.map(([t, line], i) => {
+      const [x, y] = beside(t, line);
+      return (
+        <g transform={`translate(${x.toFixed(2)} ${y.toFixed(2)})`}>
+          <g class="note" data-note={`${x.toFixed(2)} ${y.toFixed(2)}`}>
+            <ellipse rx="1.05" ry=".72" transform="rotate(-22)" />
+            <path d={i % 2 ? 'M.95-.25V-5.2' : 'M.95-.25V-5.4q.3 1.5 1.7 2.2'} />
+          </g>
+        </g>
+      );
+    })}
+  </svg>
+</div>
+<style>
+  .seam { position: relative; z-index: 1; height: 0; pointer-events: none; }
+  svg { position: absolute; left: 0; top: -12cqw; width: 100%; height: 24cqw; overflow: hidden; }
+  .line { stroke: #c9b07f; stroke-width: .24; opacity: .8; }
+  .note { fill: #b8995f; stroke: #b8995f; stroke-width: .3; }
+  .note path { fill: none; }
+</style>

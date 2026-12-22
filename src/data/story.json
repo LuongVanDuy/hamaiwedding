@@ -1,0 +1,98 @@
+{
+  "title": "Có hẹn ở ca đoàn",
+  "intro": [
+    "Ca đoàn Giới trẻ Têrêsa có mấy chục người, mà Hà chỉ hay nhìn về một phía.",
+    "Một hôm bị bắt gặp. Thì ra ở phía bên ấy, Mai cũng đang nhìn sang."
+  ],
+  "puzzle": {
+    "file": "choir",
+    "alt": "Ca đoàn chụp ảnh tập thể trước nhà thờ, bên hang đá Giáng Sinh",
+    "caption": "[Đố {you} tìm được {pair}!|Mời {you} tìm Hà với Mai ạ!]",
+    "groom": { "x": 250, "y": 326 },
+    "bride": { "x": 496, "y": 369 },
+    "invite": "[Chạm vào ảnh để phóng to rồi tìm nhé.|{You} chạm vào ảnh để phóng to ạ.]",
+    "open": "Phóng to để tìm",
+    "hint": "[Kéo|{You} kéo] ảnh để tìm, thấy ai thì chạm vào người ấy[.| ạ.]",
+    "miss": "Chưa phải rồi, [thử lại nhé!|{you} thử lại nhé ạ!]",
+    "near": "Sắp đúng rồi, [nhích thêm chút nữa!|{you} nhích thêm chút nữa ạ!]",
+    "foundGroom": "Hà đây rồi! Còn Mai đâu nhỉ?",
+    "foundBride": "Mai đây rồi! Còn Hà đâu nhỉ?",
+    "foundBoth": "Đứng cách nhau cả một đoạn, thế mà vẫn tìm thấy nhau.",
+    "reveal": "[Chỉ giúp mình|Xem đáp án]",
+    "again": "Tìm lại",
+    "done": "Xem tiếp"
+  },
+  "chapters": [
+    {
+      "title": "Thôi nhìn trộm",
+      "moments": [
+        {
+          "date": "2025-12-21",
+          "text": "Còn bốn hôm nữa là Giáng Sinh. Trước cửa nhà thờ Cao Bình, Giáo phận Lạng Sơn, {two} nhận lời yêu nhau. Từ ấy, đi tập hát cũng là đi hẹn hò."
+        }
+      ],
+      "photos": [
+        {
+          "file": "winter",
+          "alt": "Hà và Mai ghé sát vào nhau chụp ảnh trước nhà thờ"
+        },
+        {
+          "file": "spring",
+          "alt": "Hà và Mai nắm tay đứng trước nhà thờ"
+        }
+      ]
+    },
+    {
+      "title": "Đường về nhà",
+      "moments": [
+        {
+          "date": "2026-01-24",
+          "text": "Mai dẫn Hà về ra mắt bố mẹ. Đường về nhà Mai, Hà nhớ từ hôm đó."
+        },
+        {
+          "date": "2026-02-13",
+          "text": "Đến lượt Mai về nhà Hà. Tết ấy, {two} bỗng có gấp đôi số người để hỏi thăm."
+        },
+        {
+          "date": "2026-05-31",
+          "text": "Bố mẹ hai bên ngồi lại bàn chuyện cưới. Nghe người lớn gọi “hai con”, tự nhiên thấy mình bé lại."
+        }
+      ],
+      "photos": []
+    },
+    {
+      "title": "Bài học thương nhau",
+      "moments": [
+        {
+          "date": "2026-10-30",
+          "text": "{Two} nhận bằng giáo lý hôn nhân. Bằng thì mang về cất. Còn bài học thương nhau, ngày nào cũng dùng."
+        }
+      ],
+      "photos": [
+        {
+          "file": "faith",
+          "alt": "Hà và Mai đứng cạnh nhau, mỗi người cầm một tấm bằng giáo lý hôn nhân"
+        }
+      ]
+    },
+    {
+      "title": "Vẫn con đường ấy",
+      "moments": [
+        {
+          "date": "2026-11-08",
+          "text": "Lối rẽ tháng Giêng, Hà vẫn nhớ. Chỉ khác là hôm nay có bố mẹ đi cùng, sang thưa chuyện để {two} được gọi nhau là người nhà."
+        }
+      ],
+      "photos": []
+    }
+  ],
+  "closing": {
+    "date": "2027-01-09",
+    "title": "Đứng cạnh nhau",
+    "paragraphs": [
+      "Trước bàn thờ hôm ấy, Hà sẽ lại nhìn sang. Lần này Mai đứng ngay bên cạnh, chẳng cần giấu ai nữa.",
+      "Từ đó, tan buổi tập hát, {two} có chung một đường về."
+    ],
+    "coda": "Còn đây là {two} tập làm cô dâu chú rể. Hà vừa vén khăn, Mai đã phì cười."
+  }
+}

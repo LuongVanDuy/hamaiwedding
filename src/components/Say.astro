@@ -1,0 +1,8 @@
+---
+// A sentence that addresses the guest. It is rendered for someone without a personal link;
+// src/scripts/cover.ts rewrites it for everyone else.
+import { speak, voiceFor } from '../lib/address';
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<span data-say={text}>{speak(text, voiceFor())}</span>

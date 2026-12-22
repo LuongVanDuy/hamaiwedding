@@ -1,0 +1,78 @@
+{
+  "timezone": "Asia/Ho_Chi_Minh",
+  "defaultGuest": "Quý khách",
+  "couple": {
+    "groom": { "fullName": "Phạm Hoàng Hà", "givenName": "Hoàng Hà", "initial": "H", "role": "Chú rể" },
+    "bride": { "fullName": "Trần Thị Mai", "givenName": "Ban Mai", "initial": "M", "role": "Cô dâu" }
+  },
+  "date": {
+    "iso": "2027-01-10",
+    "label": "10 . 01 . 2027",
+    "weekday": "Chủ Nhật",
+    "lunar": "Tức ngày 03 tháng Chạp, Bính Ngọ"
+  },
+  "families": {
+    "groom": {
+      "label": "Nhà trai",
+      "father": "Phạm Văn Hưởng",
+      "mother": "Nguyễn Thị Minh",
+      "address": ["Dong 3 - Liên Thủy", "Xã Xuân Trường, Tỉnh Ninh Bình"]
+    },
+    "bride": {
+      "label": "Nhà gái",
+      "father": "Trần Văn Phấn",
+      "mother": "Vũ Thị Chi",
+      "address": ["Thôn Tam Bảo", "Nam Tiền Hải - Hưng Yên"]
+    }
+  },
+  "brideDay": {
+    "iso": "2027-01-09",
+    "weekday": "Thứ Bảy",
+    "lunar": "Tức ngày 02 tháng Chạp, Bính Ngọ",
+    "address": ["Thôn Tam Bảo", "Xã Nam Tiền Hải", "Tỉnh Hưng Yên"],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Th%C3%B4n%20Tam%20B%E1%BA%A3o%2C%20Nam%20Ti%E1%BB%81n%20H%E1%BA%A3i%2C%20H%C6%B0ng%20Y%C3%AAn",
+    "events": [
+      {
+        "time": "09:00",
+        "title": "Thánh Lễ Hôn Phối",
+        "location": "Giáo họ Qua Viên"
+      },
+      {
+        "time": "16:00",
+        "title": "Tiệc nhà gái",
+        "location": ""
+      }
+    ]
+  },
+  "events": [
+    {
+      "id": "feast",
+      "time": "10:00",
+      "timeLabel": "10 giờ 00",
+      "startsAt": "2027-01-10T10:00:00+07:00",
+      "endsAt": "2027-01-10T11:00:00+07:00",
+      "title": "Bữa cơm thân mật",
+      "lines": ["Gia đình đón khách và mời dùng cơm"]
+    },
+    {
+      "id": "ceremony",
+      "time": "11:00",
+      "timeLabel": "11 giờ 00",
+      "startsAt": "2027-01-10T11:00:00+07:00",
+      "endsAt": "2027-01-10T13:00:00+07:00",
+      "title": "Lễ Thành Hôn",
+      "lines": ["Hoàng Hà và Ban Mai ra mắt hai họ"]
+    }
+  ],
+  "venue": {
+    "name": "Tư gia nhà trai",
+    "address": ["Dong 3 - Liên Thủy", "Xã Xuân Trường, Tỉnh Ninh Bình"],
+    "mapUrl": "https://www.google.com/maps/search/?api=1&query=Li%C3%AAn%20Th%E1%BB%A7y%2C%20Xu%C3%A2n%20Tr%C6%B0%E1%BB%9Dng%2C%20Ninh%20B%C3%ACnh"
+  },
+  "invitation": {
+    "salutation": "Trân trọng kính mời",
+    "body": ["Đến chung vui cùng hai gia đình", "trong ngày cưới của", "Hoàng Hà & Ban Mai"],
+    "closing": "Sự hiện diện của Quý vị là niềm vinh hạnh của gia đình chúng tôi!",
+    "welcome": "Rất hân hạnh được đón tiếp!"
+  }
+}

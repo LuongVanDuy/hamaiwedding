@@ -1,0 +1,15 @@
+---
+import { Image } from 'astro:assets';
+import seal from '../assets/monogram-hm-engraved.png';
+---
+<Image src={seal} width={640} format="webp" quality={92} loading="eager" alt="" class="seal" />
+<style>
+  .seal {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(-1px 3px 2px rgb(6 21 35 / 35%));
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+</style>

@@ -1,0 +1,199 @@
+@import '@fontsource/great-vibes/latin-400.css';
+@import '@fontsource/great-vibes/vietnamese-400.css';
+@import '@fontsource/cormorant-garamond/latin-400.css';
+@import '@fontsource/cormorant-garamond/vietnamese-400.css';
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+@import '@fontsource/cormorant-garamond/vietnamese-400-italic.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@import '@fontsource/cormorant-garamond/vietnamese-500.css';
+@import '@fontsource/cormorant-garamond/latin-600.css';
+@import '@fontsource/cormorant-garamond/vietnamese-600.css';
+@import '@fontsource/be-vietnam-pro/latin-400.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-400.css';
+@import '@fontsource/be-vietnam-pro/latin-500.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-500.css';
+@import '@fontsource/be-vietnam-pro/latin-600.css';
+@import '@fontsource/be-vietnam-pro/vietnamese-600.css';
+
+:root {
+  --paper: #fbf9f2;
+  --paper-2: #f0e6d4;
+  --paper-3: #e7d9c0;
+  --ink: #2a201b;
+  --ink-soft: #5f5148;
+  --ink-mute: #726056;
+  --son: #49687b;
+  --son-deep: #355569;
+  --son-ink: #233f52;
+  --gold: #a7823b;
+  --gold-soft: #d8bf87;
+  --line: rgb(42 32 27 / 14%);
+  --shadow: 0 18px 50px -18px rgb(60 32 18 / 35%);
+
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-number: var(--font-display);
+  --font-script: 'Great Vibes', cursive;
+
+  --page: min(1180px, 100% - 2.5rem);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+  --motion-entry: 640ms;
+  --motion-photo: 840ms;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  scrollbar-gutter: stable;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #e5e9ea;
+  color: var(--ink);
+  font: 300 clamp(15px, 0.9rem + 0.2vw, 17px) / 1.7 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Fine paper fibre across the whole site. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url('/images/paper.svg');
+  opacity: .5;
+  mix-blend-mode: multiply;
+}
+
+body > * { position: relative; z-index: 1; }
+
+html.is-locked,
+html.is-locked body { overflow: hidden; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: inherit; }
+
+button { font: inherit; color: inherit; }
+
+h1, h2, h3, p { margin: 0; }
+
+:focus-visible {
+  outline: 2px solid var(--son);
+  outline-offset: 3px;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.wrap { width: var(--page); margin-inline: auto; }
+
+.section { padding-block: clamp(4.5rem, 10cqw, 8.5rem); }
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  color: var(--son);
+  font: 500 .74rem / 1 var(--font-body);
+  letter-spacing: .32em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: '';
+  width: 2.2rem;
+  height: 1px;
+  background: currentColor;
+}
+
+.section-title {
+  margin-top: 1rem;
+  font: 400 clamp(2.2rem, 1.4rem + 3.4cqw, 4.2rem) / 1.08 var(--font-display);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+}
+
+.section-title em {
+  font-style: italic;
+  color: var(--son);
+}
+
+.script {
+  font-family: var(--font-script);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 3rem;
+  padding: .8rem 1.5rem;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: 500 .78rem / 1 var(--font-body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .3s var(--ease);
+}
+
+.btn:hover { background: var(--ink); color: var(--paper); }
+
+.btn--son {
+  border-color: var(--son);
+  background: var(--son);
+  color: #fff6ea;
+}
+
+.btn--son:hover { background: var(--son-deep); border-color: var(--son-deep); color: #fff6ea; }
+
+.btn svg { width: 1.05em; height: 1.05em; flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+[hidden] { display: none !important; }
+body {container-type:inline-size;max-width:430px;margin:auto;box-shadow:0 0 45px #354f5e1a}
+main {background:var(--paper);overflow:clip;container-type:inline-size}
+main:before {content:"";position:absolute;inset:0;pointer-events:none;z-index:3;background:url('/images/paper-grain.svg');opacity:.12;mix-blend-mode:multiply}
+main[tabindex] .section{padding-block:14cqw}
+
+main[tabindex] .section-title{font:400 11cqw/1.22 var(--font-script);color:var(--son-deep)}
+main[tabindex] .eyebrow{font:600 3.3cqw/1.4 var(--font-display);letter-spacing:.2em}
+main[tabindex] .section-title em{font-style:normal}
+main[tabindex] .postcard:before{background:linear-gradient(90deg,#96a99f,#c2ac85,#96a99f);height:2px}
+body [data-dock].dock{width:min(340px,100% - 78px);left:calc(50% - 26px);background:#fffdf6ed;border:1px solid #c8bda7;bottom:12px;box-shadow:0 5px 18px #344b551f}
+body [data-dock].dock a,body [data-dock].dock svg{color:#375568}
+body [data-dock].dock a{padding:.25rem;font-weight:400}
+body [data-dock].dock :is(a:hover,a[aria-current]){background:#e5ecec}
+html{background:#e4e9eb}
+body{background:var(--paper)}

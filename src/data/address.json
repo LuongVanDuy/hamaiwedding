@@ -1,0 +1,81 @@
+{
+  "titles": [
+    { "group": "Ông bà", "level": "elder", "self": "con", "items": [
+      { "id": "cu", "title": "Cụ" }, { "id": "ong", "title": "Ông" }, { "id": "ba", "title": "Bà" }, { "id": "ong-ba", "title": "Ông bà" }
+    ] },
+    { "group": "Cha mẹ", "level": "elder", "self": "con", "items": [
+      { "id": "bo", "title": "Bố" }, { "id": "me", "title": "Mẹ" }, { "id": "bo-me", "title": "Bố mẹ" }
+    ] },
+    { "group": "Cô dì chú bác", "level": "elder", "self": "con", "items": [
+      { "id": "bac", "title": "Bác" }, { "id": "ba-chi", "title": "Bá" }, { "id": "hai-bac", "title": "Hai bác" },
+      { "id": "chu", "title": "Chú" }, { "id": "co", "title": "Cô" }, { "id": "co-chu", "title": "Cô chú" },
+      { "id": "thim", "title": "Thím" }, { "id": "chu-thim", "title": "Chú thím" },
+      { "id": "di", "title": "Dì" }, { "id": "di-chu", "title": "Dì chú" },
+      { "id": "cau", "title": "Cậu" }, { "id": "mo", "title": "Mợ" }, { "id": "cau-mo", "title": "Cậu mợ" }
+    ] },
+    { "group": "Nhà đạo", "level": "elder", "self": "con", "items": [
+      { "id": "cha", "title": "Cha" }, { "id": "thay-dong", "title": "Thầy", "note": "tu sĩ" }, { "id": "so", "title": "Sơ" }
+    ] },
+    { "group": "Thầy cô giáo", "level": "elder", "self": "em", "items": [
+      { "id": "thay", "title": "Thầy", "note": "giáo viên" }, { "id": "co-giao", "title": "Cô", "note": "giáo viên" }, { "id": "thay-co", "title": "Thầy cô" }
+    ] },
+    { "group": "Anh chị", "level": "peer", "self": "em", "items": [
+      { "id": "anh", "title": "Anh" }, { "id": "chi", "title": "Chị" }, { "id": "anh-chi", "title": "Anh chị" }
+    ] },
+    { "group": "Bạn bè", "level": "dear", "self": "minh", "items": [
+      { "id": "ban", "title": "Bạn" }, { "id": "cac-ban", "title": "Các bạn" }
+    ] },
+    { "group": "Em cháu", "level": "dear", "self": "anh-chi", "items": [
+      { "id": "em", "title": "Em" }, { "id": "hai-em", "title": "Hai em" }, { "id": "cac-em", "title": "Các em" },
+      { "id": "chau", "title": "Cháu", "self": "co-chu" }, { "id": "cac-chau", "title": "Các cháu", "self": "co-chu" }
+    ] },
+    { "group": "Cả nhà", "level": "peer", "self": "minh", "items": [
+      { "id": "gia-dinh", "title": "Gia đình", "you": "cả nhà" }
+    ] }
+  ],
+  "selves": [
+    { "id": "con", "we": "chúng con", "two": "hai con", "hello": "Hai con Hà, Mai ơi…" },
+    { "id": "chau", "we": "chúng cháu", "two": "hai cháu", "hello": "Hai cháu Hà, Mai ơi…" },
+    { "id": "em", "we": "chúng em", "two": "hai em", "hello": "Hai em Hà, Mai ơi…" },
+    { "id": "minh", "we": "chúng mình", "two": "hai đứa", "hello": "Hà ơi, Mai ơi…" },
+    { "id": "anh-chi", "we": "anh chị", "two": "anh chị", "pair": "anh Hà với chị Mai", "hello": "Anh Hà, chị Mai ơi…" },
+    { "id": "co-chu", "we": "cô chú", "two": "cô chú", "pair": "chú Hà với cô Mai", "hello": "Chú Hà, cô Mai ơi…" },
+    { "id": "chu-thim", "we": "chú thím", "two": "chú thím", "pair": "chú Hà với thím Mai", "hello": "Chú Hà, thím Mai ơi…" },
+    { "id": "cau-mo", "we": "cậu mợ", "two": "cậu mợ", "pair": "cậu Hà với mợ Mai", "hello": "Cậu Hà, mợ Mai ơi…" }
+  ],
+  "invite": {
+    "elder": [
+      { "id": "kinh", "text": "Trân trọng kính mời" },
+      { "id": "chung", "text": "{We} kính mời" },
+      { "id": "hai-ho", "text": "Hai gia đình kính mời" }
+    ],
+    "peer": [
+      { "id": "kinh", "text": "Trân trọng kính mời" },
+      { "id": "chung", "text": "{We} mời" },
+      { "id": "than", "text": "Thân mời" }
+    ],
+    "dear": [
+      { "id": "than", "text": "Thân mời" },
+      { "id": "chung", "text": "{We} mời" },
+      { "id": "kinh", "text": "Trân trọng kính mời" }
+    ]
+  },
+  "thanks": {
+    "elder": [
+      { "id": "anh", "text": "Hôm cưới, {two} xin được chụp cùng {guest} một tấm hình làm kỷ niệm ạ." },
+      { "id": "vui", "text": "Ngày vui có {guest} đến dự và chúc phúc, {two} mừng lắm ạ." },
+      { "id": "nguyen", "text": "Xin {guest} thương cầu nguyện cho {two} trong ngày cưới và cả những năm về sau ạ." }
+    ],
+    "peer": [
+      { "id": "anh", "text": "Hôm cưới, nhớ gọi {pair} lại nhé. {Two} muốn có một tấm hình chụp cùng {guest}." },
+      { "id": "vui", "text": "Ngày vui có {guest} đến chung vui, {two} mừng lắm." },
+      { "id": "nguyen", "text": "Hôm lễ cưới, {guest} nhớ cầu nguyện cho {two} nhé." }
+    ],
+    "dear": [
+      { "id": "anh", "text": "Hôm cưới, nhớ gọi {pair} lại nhé. {Two} muốn có một tấm hình chụp cùng {guest}." },
+      { "id": "vui", "text": "Ngày vui có {guest} đến chung vui, {two} mừng lắm." },
+      { "id": "nguyen", "text": "Hôm lễ cưới, {guest} nhớ cầu nguyện cho {two} nhé." }
+    ]
+  },
+  "message": "[Hà và Mai mời|Hà và Mai kính mời] {name} đến chung vui trong ngày cưới của {two} [nhé!|ạ.] Thiệp mời ở đây: "
+}
