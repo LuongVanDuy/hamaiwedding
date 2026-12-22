@@ -1,9 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    {
-      "source": "/:guest((?!tao-link)[a-z0-9-]+-[a-z0-9]+)",
-      "destination": "/"
-    }
+    { "source": "/:guest((?!tao-link)[a-z0-9-]+-[a-z0-9]+)", "destination": "/" },
+    { "source": "/:guest((?!tao-link)[a-z0-9-]+-[a-z0-9]+)/", "destination": "/" }
   ]
 }
