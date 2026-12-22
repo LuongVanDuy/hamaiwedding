@@ -1,5 +1,6 @@
 import data from '../data/address.json';
 import { fullName, speak, titles, voiceFor } from '../lib/address';
+import { guestPath } from '../lib/guest-link';
 
 type Guest = { title: string; name: string; family: boolean; self: string };
 
@@ -33,10 +34,13 @@ function setup(maker: HTMLElement) {
 
   // Only what differs from the usual goes into the link, which keeps it short.
   const linkFor = (guest: Guest, origin = base) => {
-    const link = new URL('/', origin);
-    link.searchParams.set('to', calledBy(guest));
-    link.searchParams.set('x', guest.title);
-    if (guest.family) link.searchParams.set('nha', '1');
+    const path = guestPath(guest.title, guest.name, guest.family);
+    const link = new URL('/' + path, origin);
+    if (!path) {
+      link.searchParams.set('to', calledBy(guest));
+      link.searchParams.set('x', guest.title);
+      if (guest.family) link.searchParams.set('nha', '1');
+    }
     if (guest.self !== titles.find(item => item.id === guest.title)!.self) link.searchParams.set('xung', guest.self);
     return link.href;
   };

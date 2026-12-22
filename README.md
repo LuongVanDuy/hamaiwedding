@@ -27,7 +27,7 @@ Mở địa chỉ terminal báo (mặc định http://localhost:4321/).
 
 ## Link mời có tên khách
 
-Mở `/tao-link/` trên website: chọn danh xưng, nhập tên rồi bấm **Chép link**. Trang này không hiện trên Google và không có liên kết nào từ thiệp dẫn tới. Danh sách khách đã tạo chỉ lưu trong trình duyệt.
+Mở `/tao-link/` trên website: chọn danh xưng, nhập tên rồi bấm **Chép link**. Trang này không hiện trên Google và không có liên kết nào từ thiệp dẫn tới. Danh sách khách đã tạo chỉ lưu trong trình duyệt. Link có dạng `/anh-tung-2i`: tên không dấu, kèm mã ngắn để thiệp hiện đúng tên có dấu; link cũ dạng `/?to=…` vẫn dùng được.
 
 | Tham số | Ý nghĩa |
 | --- | --- |

@@ -45,11 +45,55 @@ function splitName(text, group) {
   return { title, name, note: notes.join(', ') };
 }
 
+/* ——— Link gọn: /anh-tung-f4. Phải giống hệt src/lib/guest-link.ts; không đổi thứ tự trong các danh sách này. ——— */
+const ORDER = ['cu', 'ong', 'ba', 'ong-ba', 'bo', 'me', 'bo-me', 'bac', 'ba-chi', 'hai-bac', 'chu', 'co', 'co-chu', 'thim', 'chu-thim', 'di', 'di-chu',
+  'cau', 'mo', 'cau-mo', 'cha', 'thay-dong', 'so', 'thay', 'co-giao', 'thay-co', 'anh', 'chi', 'anh-chi', 'ban', 'cac-ban', 'em', 'hai-em', 'cac-em',
+  'chau', 'cac-chau', 'gia-dinh'];
+const LETTERS = ['aàáảãạăằắẳẵặâầấẩẫậ', 'eèéẻẽẹêềếểễệ', 'iìíỉĩị', 'oòóỏõọôồốổỗộơờớởỡợ', 'uùúủũụưừứửữự', 'yỳýỷỹỵ', 'dđ'];
+const SIGNS = [' ', ' & ', ' + ', ' - ', ', ', '-', '.', '/'];
+const CASES = [word => word.charAt(0).toUpperCase() + word.slice(1), word => word, word => word.toUpperCase()];
+const rowOf_ = letter => LETTERS.find(row => row.includes(letter));
+const plain_ = text => Array.from(text.toLowerCase(), letter => (rowOf_(letter) || letter)[0]).join('');
+
+/** Trả về '' nếu tên có ký tự mà link gọn không ghi được; khi đó dùng link dài. */
+function guestPath(id, called, name) {
+  const clean = String(name).normalize('NFC').trim().replace(/\s+/g, ' ');
+  const words = clean.split(/ [&+-] |, |[ \-./]/);
+  const lowered = words.map(word => word.toLowerCase());
+  const digits = [[ORDER.indexOf(id), 64]];
+  for (const letter of lowered.join('')) {
+    const row = rowOf_(letter);
+    if (row) digits.push([row.indexOf(letter), row.length]);
+  }
+  words.forEach((word, i) => digits.push([CASES.findIndex(style => style(lowered[i]) === word), CASES.length]));
+  let at = 0;
+  words.slice(1).forEach((word, i) => {
+    at += words[i].length;
+    const sign = SIGNS.findIndex(text => clean.startsWith(text + word, at));
+    digits.push([sign, SIGNS.length]);
+    at += sign < 0 ? 0 : SIGNS[sign].length;
+  });
+  if (digits.some(([value]) => value < 0) || lowered.some(word => !/^[a-z0-9]+$/.test(plain_(word)))) return '';
+  const code = [0];
+  for (const [value, room] of digits.reverse()) {
+    let carry = value;
+    for (let i = 0; i < code.length || carry; i++) {
+      carry += (code[i] || 0) * room;
+      code[i] = carry % 36;
+      carry = Math.floor(carry / 36);
+    }
+  }
+  const words_ = plain_(called.normalize('NFC')).split(/[^a-z0-9]+/).filter(Boolean).join('-');
+  return `${words_}-${code.reverse().map(digit => digit.toString(36)).join('')}`;
+}
+
 function makeLink(base, title, name) {
   const entry = TITLES[title];
   if (!name) return '';
   if (!entry) return '← Chọn danh xưng';
   const called = `${entry[1] || title} ${name}`.trim();
+  const short = guestPath(entry[0], called, name);
+  if (short) return `${base}/${short}`;
   return `${base}/?to=${encodeURIComponent(called).replace(/%20/g, '+')}&x=${entry[0]}`;
 }
 
